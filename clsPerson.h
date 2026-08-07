@@ -1,6 +1,6 @@
 #include <iostream>
-#include "../../MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
-#include "../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
+#include "../../../MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
+#include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
 
 class clsPerson {
     private:
@@ -17,15 +17,15 @@ class clsPerson {
             _Phone = Phone;
         }
         //get 
-        string GetFirstName () {   return _FirstName; };
-        string GetLastName () {   return _LastName; };
-        string GetEmail () {   return _Email; };
-        string GetPhone () {   return _Phone; };
-
+        string GetFirstName () const {return _FirstName; };
+        string GetLastName ()  const {return _LastName; };
+        string GetEmail ()     const {return _Email; };
+        string GetPhone ()     const {return _Phone; };
+        string FullName() {return _FirstName +" " +_LastName;}
         void SetFirstName(string FirstName) { _FirstName = FirstName ;};
-        void SetLastName(string LastName) { _FirstName = LastName ;}; 
-        void SetPhone(string Phone) { _FirstName = Phone ;}; 
-        void SetEmail(string Email) { _FirstName = Email ;}; 
+        void SetLastName(string LastName)   { _LastName = LastName ;}; 
+        void SetPhone(string Phone)         { _Phone = Phone ;}; 
+        void SetEmail(string Email)         { _Email = Email ;}; 
 
 
 
