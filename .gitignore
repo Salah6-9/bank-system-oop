@@ -1,0 +1,17 @@
+# Executables and Libraries
+*.out
+*.exe
+*.o
+*.a
+clsBankClient
+clsPerson
+main
+
+0
+
+# VS Code settings & Temp files
+.vscode/
+tempCodeRunnerFile*
+
+# System files
+.DS_Store
