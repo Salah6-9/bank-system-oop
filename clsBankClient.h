@@ -1,6 +1,7 @@
 #include <iostream>
 #include "../../../MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
 #include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
+#include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "clsPerson.h"
 #include "../../../MyLibrary/MyLib.h"
 
@@ -50,6 +51,78 @@ private:
         line += to_string(clsClien._AccountBalance);
 
         return line;
+    }
+
+    static void _SaveClientDataToFile(vector<clsBankClient> &vClient, string ClientFileName)
+    {
+
+        fstream MyFile;
+        MyFile.open(ClientFileName, ios::out); // Overwrite Mode
+        if (MyFile.is_open())
+        {
+            string DataLine;
+            for (clsBankClient &c : vClient)
+            {
+                DataLine = _ConvertClientObjectToLine(c);
+                MyFile << DataLine << endl;
+            }
+            MyFile.close();
+        }
+    }
+
+    void _AddDataLineToFile(string stDataLine)
+    {
+        fstream MyFile;
+        MyFile.open("Clients.txt", ios::out | ios::app);
+
+        if (MyFile.is_open())
+        {
+
+            MyFile << stDataLine << endl;
+
+            MyFile.close();
+        }
+    }
+
+    void _Update(string ClientFileName)
+    {
+        vector<clsBankClient> _vClient = _LoadClientsDataFromFile(ClientFileName);
+
+        for (clsBankClient &c : _vClient)
+        {
+            if (c._AccountNumber == GetAccountNumber())
+            {
+                c = *this;
+                break;
+            }
+        }
+        _SaveClientDataToFile(_vClient, ClientFileName);
+    }
+
+    static vector<clsBankClient> _LoadClientsDataFromFile(string ClientFileName)
+    {
+
+        vector<clsBankClient> vClients;
+        fstream MyFile;
+        MyFile.open(ClientFileName, ios::in);
+        if (MyFile.is_open())
+        {
+            string Line;
+            int i = 0;
+            while (getline(MyFile, Line))
+            {
+                if (MyLib::TrimSpaces(Line).empty())
+                    continue;
+                clsBankClient c = _ConvertLinetoClientObject(Line, "#//#");
+                if (!(c._Mode == enMode::EmptyMode))
+                    vClients.push_back(c);
+
+                i++;
+            }
+        }
+        MyFile.close();
+
+        return vClients;
     }
 
     static clsBankClient _GetEmptyClientObject()
@@ -142,5 +215,70 @@ public:
     {
         clsBankClient C = Find(AccNbr, ClientFileName);
         return (!C.IsEmpty());
+    }
+
+    enum enSaveResults
+    {
+        svFaildEmbtyObject = 0,
+        svSucceeded = 1
+    };
+    enSaveResults Save(string ClientFileName)
+    {
+        switch (_Mode)
+        {
+        case enMode::EmptyMode:
+            return enSaveResults::svFaildEmbtyObject;
+        case enMode::UpdateMode:
+            _Update(ClientFileName);
+            return enSaveResults::svSucceeded;
+        default:
+            return enSaveResults::svFaildEmbtyObject;
+        }
+    }
+
+    static void ReadClientInfo(clsBankClient &object)
+    {
+        object.SetFirstName(clsInputValidate::ReadString("Please Enter the New First Name: "));
+
+        object.SetLastName(clsInputValidate::ReadString("Please Enter the New Last Name: "));
+
+        object.SetPhone(clsInputValidate::ReadString("Please Enter the New Phone : "));
+
+        object.SetEmail(clsInputValidate::ReadString("Please Enter the New Email : "));
+
+        object.SetPinCode(clsInputValidate::ReadString("Please Enter the New Pin Code: "));
+
+        object.SetAccountBalance(clsInputValidate::ReadPositiveDbleNumber("Please Enter the New Balance: "));
+    }
+    void UpdateClient()
+    {
+        
+        clsBankClient Client = *this;
+        Client.Print();
+        cout << "Update Client Info\n";
+        cout << "========================\n";
+
+        ReadClientInfo(Client);
+        *this = Client;
+        Save("Clients.txt");
+
+    }
+    static void UpdateClient(string ClientFileName)
+    {
+        string AccNbr;
+        do
+        {
+
+            AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
+        } while (!IsClientExist(AccNbr, ClientFileName));
+
+        clsBankClient Client = Find(AccNbr, ClientFileName);
+        Client.Print();
+        cout << "Update Client Info\n";
+        cout << "========================\n";
+
+        ReadClientInfo(Client);
+
+        Client.Save(ClientFileName);
     }
 };
