@@ -263,7 +263,7 @@ public:
         Save("Clients.txt");
 
     }
-    static void UpdateClient(string ClientFileName)
+    static void UpdateClient(string ClientFileName="Clients.txt")
     {
         string AccNbr;
         do
