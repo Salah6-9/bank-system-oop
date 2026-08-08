@@ -18,7 +18,8 @@ private:
     enum enMode
     {
         EmptyMode = 0,
-        UpdateMode = 1
+        UpdateMode = 1,
+        AddNewMode = 3
     };
     enMode _Mode;
 
@@ -70,16 +71,14 @@ private:
         }
     }
 
-    void _AddDataLineToFile(string stDataLine)
+    void _AddDataLineToFile(string stDataLine, string ClientFileName)
     {
         fstream MyFile;
-        MyFile.open("Clients.txt", ios::out | ios::app);
+        MyFile.open(ClientFileName, ios::out | ios::app);
 
         if (MyFile.is_open())
         {
-
             MyFile << stDataLine << endl;
-
             MyFile.close();
         }
     }
@@ -128,6 +127,13 @@ private:
     static clsBankClient _GetEmptyClientObject()
     {
         return clsBankClient(enMode::EmptyMode, "", "", "", "", "", "", 0);
+    }
+
+    //========================= Add New =========================
+
+    void _AddNew(string ClientFileName)
+    {
+        _AddDataLineToFile(_ConvertClientObjectToLine(*this), ClientFileName);
     }
 
 public:
@@ -216,11 +222,12 @@ public:
         clsBankClient C = Find(AccNbr, ClientFileName);
         return (!C.IsEmpty());
     }
-
+    //========================= Update =========================
     enum enSaveResults
     {
         svFaildEmbtyObject = 0,
-        svSucceeded = 1
+        svFaildAccountNumberExists = 1,
+        svSucceeded = 2
     };
     enSaveResults Save(string ClientFileName)
     {
@@ -231,6 +238,19 @@ public:
         case enMode::UpdateMode:
             _Update(ClientFileName);
             return enSaveResults::svSucceeded;
+        case enMode::AddNewMode:
+            if (IsClientExist(_AccountNumber, ClientFileName))
+            {
+
+                return enSaveResults::svFaildAccountNumberExists;
+            }
+            else
+            {
+                _AddNew(ClientFileName);
+                _Mode = enMode::UpdateMode;
+                return enSaveResults::svSucceeded;
+            }
+
         default:
             return enSaveResults::svFaildEmbtyObject;
         }
@@ -252,7 +272,7 @@ public:
     }
     void UpdateClient()
     {
-        
+
         clsBankClient Client = *this;
         Client.Print();
         cout << "Update Client Info\n";
@@ -261,9 +281,8 @@ public:
         ReadClientInfo(Client);
         *this = Client;
         Save("Clients.txt");
-
     }
-    static void UpdateClient(string ClientFileName="Clients.txt")
+    static void UpdateClient(string ClientFileName)
     {
         string AccNbr;
         do
@@ -280,5 +299,33 @@ public:
         ReadClientInfo(Client);
 
         Client.Save(ClientFileName);
+    }
+
+    //========================= Add New =========================
+    static clsBankClient GetAddNewClientObject(string AccountNumber)
+    {
+        return clsBankClient(enMode::AddNewMode, "", "", "", "", AccountNumber, "", 0);
+    }
+
+    static clsBankClient AddNewClient(string ClientFileName)
+    {
+        string AccNbr;
+        bool ClientExist;
+        do
+        {
+            AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
+            ClientExist = IsClientExist(AccNbr, ClientFileName);
+            if (ClientExist)
+                cout << "\nAccount Number Is Already Userd, Choose another one: ";
+        } while (ClientExist);
+
+        cout << "Add Client \n";
+        cout << "========================\n";
+
+        clsBankClient NewClient = GetAddNewClientObject(AccNbr);
+
+        ReadClientInfo(NewClient);
+        NewClient.Save(ClientFileName);
+        return NewClient;
     }
 };
