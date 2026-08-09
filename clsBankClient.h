@@ -26,6 +26,7 @@ private:
     string _AccountNumber;
     string _PinCode;
     float _AccountBalance;
+    bool _MarkToDelete = false;
 
     static clsBankClient _ConvertLinetoClientObject(string line, string delm = "#//#")
     {
@@ -54,7 +55,7 @@ private:
         return line;
     }
 
-    static void _SaveClientDataToFile(vector<clsBankClient> &vClient, string ClientFileName)
+    static void _SaveClientsDataToFile(vector<clsBankClient> &vClients, string ClientFileName)
     {
 
         fstream MyFile;
@@ -62,10 +63,14 @@ private:
         if (MyFile.is_open())
         {
             string DataLine;
-            for (clsBankClient &c : vClient)
+            for (clsBankClient &c : vClients)
             {
-                DataLine = _ConvertClientObjectToLine(c);
-                MyFile << DataLine << endl;
+                if (!c._MarkToDelete)
+                {
+
+                    DataLine = _ConvertClientObjectToLine(c);
+                    MyFile << DataLine << endl;
+                }
             }
             MyFile.close();
         }
@@ -95,7 +100,7 @@ private:
                 break;
             }
         }
-        _SaveClientDataToFile(_vClient, ClientFileName);
+        _SaveClientsDataToFile(_vClient, ClientFileName);
     }
 
     static vector<clsBankClient> _LoadClientsDataFromFile(string ClientFileName)
@@ -134,6 +139,29 @@ private:
     void _AddNew(string ClientFileName)
     {
         _AddDataLineToFile(_ConvertClientObjectToLine(*this), ClientFileName);
+    }
+    //========================= Delete Client =========================
+
+    bool _Delete(string ClientFileName)
+    {
+
+        bool IsDelete = false;
+        vector<clsBankClient> _vClients = _LoadClientsDataFromFile(ClientFileName);
+        for (clsBankClient &c : _vClients)
+        {
+            if (c._AccountNumber == GetAccountNumber())
+            {
+                c._MarkToDelete = true;
+                IsDelete = true;
+                break;
+            }
+        }
+        if (IsDelete)
+        {
+            _SaveClientsDataToFile(_vClients, ClientFileName);
+            *this = _GetEmptyClientObject();
+        }
+        return (IsDelete);
     }
 
 public:
@@ -327,5 +355,65 @@ public:
         ReadClientInfo(NewClient);
         NewClient.Save(ClientFileName);
         return NewClient;
+    }
+    //========================= Delete Client =========================
+
+    void DeleteClient()
+    {
+
+        clsBankClient Client = *this;
+        Client.Print();
+        cout << "Delete Client \n";
+        cout << "========================\n";
+        clsBankClient CurrentClient = Find(Client._AccountNumber, "Clients.txt");
+        if(CurrentClient.IsEmpty()){
+            cout<<"\nThe Client Does Not Exist in File";
+            return;
+        }
+        CurrentClient.Print();
+
+        if (clsInputValidate::GetUserConfirmation() == 'Y')
+        {
+            if (CurrentClient._Delete("Clients.txt"))
+            {
+
+                cout << "The client are deleted ";
+                CurrentClient.Print();
+            }
+            else
+            {
+                cout << "The Delete Operation are faild ";
+            }
+        }
+    }
+
+    static void DeleteClient(string ClientFileName)
+    {
+        string AccNbr;
+        do
+        {
+
+            AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
+        } while (!IsClientExist(AccNbr, ClientFileName));
+        clsBankClient CurrentClient = Find(AccNbr, ClientFileName);
+        CurrentClient.Print();
+        cout << "Delete Client \n";
+        cout << "========================\n";
+
+        CurrentClient.Print();
+        if (clsInputValidate::GetUserConfirmation() == 'Y')
+        {
+            if (CurrentClient._Delete(ClientFileName))
+            {
+
+                cout << "The client are deleted ";
+                CurrentClient.Print();
+            }
+            else
+            {
+
+                cout << "The Delete Operation are canceld ";
+            }
+        }
     }
 };

@@ -19,21 +19,25 @@ int main()
 {
     string ClientFileName = "Clients.txt";
 
-    clsBankClient Client1 = clsBankClient::Find("A102",ClientFileName);
+    clsBankClient Client1 = clsBankClient::Find("A109",ClientFileName);
+    Client1.DeleteClient();
     Check(Client1);
+    Client1.Print();
+    clsBankClient::DeleteClient(ClientFileName);
+    Check(Client1);
+    cout <<"\nmain version\n";
+    Client1.Print();
     
-    Client1.Print();
-    Client1.SetEmail("KH@gmail.com");
-    Client1.SetFirstName("Salah Eddine");
-    Client1.SetLastName("Djilali");
-    Client1.Save(ClientFileName);
-    Client1.Print();
 
-    clsBankClient Client2 = clsBankClient::Find("A111",ClientFileName);
-    Check(Client1);
+    // clsBankClient Client2 = clsBankClient::Find("A300",ClientFileName);
+    // Check(Client2);
+    // Client2.Print();
+    // Client2.DeleteClient();
+    // Check(Client2);
+    // Client2.Print();
     
-    clsBankClient Client3 = clsBankClient::AddNewClient(ClientFileName);
-    Check(Client1);
+    // clsBankClient Client3 = clsBankClient::AddNewClient(ClientFileName);
+    // Check(Client1);
 
     
     return 0;
