@@ -2,6 +2,7 @@
 #include "../../../MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
 #include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
+#include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
 #include "clsPerson.h"
 #include "../../../MyLibrary/MyLib.h"
 
@@ -164,6 +165,19 @@ private:
         return (IsDelete);
     }
 
+    //============================ListClient ==============================================
+
+    static void _PrintClientRecordLine(clsBankClient Client)
+    {
+
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(20) << left << Client.GetFullName();
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(15) << left << Client._AccountNumber;
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(12) << left << Client.GetPhone();
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(20) << left << Client.GetEmail();
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(10) << left << Client._PinCode;
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(12) << left << Client._AccountBalance;
+    }
+
 public:
     clsBankClient(enMode Mode, string FirstName, string LastName, string Email,
                   string Phone, string AccNbr, string PinCode,
@@ -195,7 +209,7 @@ public:
         cout << "\n___________________";
         cout << "\nFirstName   : " << GetFirstName();
         cout << "\nLastName    : " << GetLastName();
-        cout << "\nFull Name   : " << FullName();
+        cout << "\nFull Name   : " << GetFullName();
         cout << "\nEmail       : " << GetEmail();
         cout << "\nPhone       : " << GetPhone();
         cout << "\nAcc. Number : " << _AccountNumber;
@@ -366,8 +380,9 @@ public:
         cout << "Delete Client \n";
         cout << "========================\n";
         clsBankClient CurrentClient = Find(Client._AccountNumber, "Clients.txt");
-        if(CurrentClient.IsEmpty()){
-            cout<<"\nThe Client Does Not Exist in File";
+        if (CurrentClient.IsEmpty())
+        {
+            cout << "\nThe Client Does Not Exist in File";
             return;
         }
         CurrentClient.Print();
@@ -415,5 +430,48 @@ public:
                 cout << "The Delete Operation are canceld ";
             }
         }
+    }
+    //============================ListClient ==============================================
+    static vector<clsBankClient> GetClientsList(string ClientFileName)
+    {
+        return _LoadClientsDataFromFile(ClientFileName);
+    }
+
+    static void ShowClientsList(string ClientFileName)
+    {
+
+        vector<clsBankClient> vClients = clsBankClient::GetClientsList(ClientFileName);
+
+        cout << "\n\t\t\t\t\tClient List" << clsUtil::RED << " (" << clsUtil::YELLOW << vClients.size() << clsUtil::RED << ") "
+             << clsUtil::RESET << "Client(s).";
+
+        cout << clsUtil::YELLOW << "\n_______________________________________________________";
+        cout << "_________________________________________\n"
+             << endl;
+
+        cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(15) << "Account Number";
+        cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(20) << "Client Name";
+        cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(12) << "Phone";
+        cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(20) << "Email";
+        cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(10) << "Pin Code";
+        cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(12) << "Balance";
+        cout << clsUtil::YELLOW << "\n_______________________________________________________";
+        cout << "_________________________________________\n"
+             << endl;
+
+        if (vClients.size() == 0)
+            cout << "\t\t\t\tNo Clients Available In the System!";
+        else
+
+            for (clsBankClient Client : vClients)
+            {
+
+                _PrintClientRecordLine(Client);
+                cout << endl;
+            }
+
+        cout << clsUtil::YELLOW << "\n_______________________________________________________";
+        cout << "_________________________________________\n"
+             << endl;
     }
 };

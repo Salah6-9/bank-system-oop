@@ -21,7 +21,7 @@ class clsPerson {
         string GetLastName ()  const {return _LastName; };
         string GetEmail ()     const {return _Email; };
         string GetPhone ()     const {return _Phone; };
-        string FullName() {return _FirstName +" " +_LastName;}
+        string GetFullName() {return _FirstName +" " +_LastName;}
         void SetFirstName(string FirstName) { _FirstName = FirstName ;};
         void SetLastName(string LastName)   { _LastName = LastName ;}; 
         void SetPhone(string Phone)         { _Phone = Phone ;}; 
