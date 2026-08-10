@@ -1,6 +1,4 @@
 
-//ProgrammingAdvices.com
-//Mohmammed Abu-Hadhoud
 #include <iostream>
 #include "clsBankClient.h"
 using namespace std;
@@ -19,8 +17,9 @@ int main()
 {
     string ClientFileName = "Clients.txt";
 
-    // clsBankClient Client1 = clsBankClient::Find("A109",ClientFileName);
-    // Client1.DeleteClient();
+    clsBankClient Client1 = clsBankClient::Find("A102",ClientFileName);
+    Client1.SetAccountBalance(25.65);
+    Client1.Save(ClientFileName);
     // Check(Client1);
     // Client1.Print();
     // clsBankClient::DeleteClient(ClientFileName);

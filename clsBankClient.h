@@ -473,5 +473,21 @@ public:
         cout << clsUtil::YELLOW << "\n_______________________________________________________";
         cout << "_________________________________________\n"
              << endl;
+ cout << clsUtil::YELLOW << "\n_______________________________________________________";
+        cout << "_________________________________________\n";        
+        double TotalBalances= GetTotalBalances(ClientFileName);
+        cout <<"\t\t\t\t Total Balances =" <<TotalBalances<<endl;
+        cout <<"\t\t\t\t  ("<<clsUtil::NumberToText(TotalBalances)<<") "<<endl;
+    }
+
+    static double GetTotalBalances(string ClientFileName)
+    {
+        vector<clsBankClient>vClients = GetClientsList(ClientFileName);
+        double TotalBalance =0;
+        for (clsBankClient &Client : vClients)
+        {
+            TotalBalance += Client._AccountBalance; 
+        }
+        return TotalBalance;
     }
 };
