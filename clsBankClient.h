@@ -270,7 +270,8 @@ public:
     {
         svFaildEmbtyObject = 0,
         svFaildAccountNumberExists = 1,
-        svSucceeded = 2
+        svSucceeded = 2,
+        svCanceled = 3
     };
     enSaveResults Save(string ClientFileName)
     {
@@ -313,6 +314,7 @@ public:
 
         object.SetAccountBalance(clsInputValidate::ReadPositiveDbleNumber("Please Enter the New Balance: "));
     }
+
     void UpdateClient()
     {
 

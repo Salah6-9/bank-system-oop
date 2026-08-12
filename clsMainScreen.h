@@ -5,6 +5,7 @@
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
 #include "clsShowClientsList.h"
+#include "clsAddNewClientScreen.h"
 
 class clsMainScreen : protected clsScreen
 {
@@ -46,7 +47,7 @@ private:
 
         case enMenuOptions::AddClient:
         {
-            _AddNewClientScreen();
+            _AddNewClientScreen(ClientFileName);
             _GoToMainMenue(ClientFileName);
             break;
         }
@@ -90,11 +91,11 @@ private:
         }
     }
 
-    static void _AddNewClientScreen()
+    static void _AddNewClientScreen(string ClientFileName)
     {
         system("clear");
 
-        cout << "Add New Client Screen";
+        clsAddNewClientScreen::ShowAddNewClientScreen(ClientFileName);
     }
     static void _ShowClientListScreen(string ClientFileName)
     {
