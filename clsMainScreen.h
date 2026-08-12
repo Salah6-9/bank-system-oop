@@ -4,17 +4,18 @@
 #include "../../../MyLibrary/MyLib.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+#include "clsShowClientsList.h"
 
 class clsMainScreen : protected clsScreen
 {
 private:
     enum enMenuOptions
     {
-        AddClient = 1,
-        ShowClientsList,
-        FindClient,
-        UpdateClientInfo,
+        ShowClientsList =1,
+        AddClient ,
         RemoveClient,
+        UpdateClientInfo,
+        FindClient,
         TransactionOptions,
         ManageUsers,
         Logout
@@ -25,62 +26,62 @@ private:
         short choice = clsInputValidate::Read_num_in_range(1, 8, "Enter your choice (1-8): ");
         return (choice);
     }
-    static void _GoToMainMenue()
+    static void _GoToMainMenue(string ClientFileName)
     {
 
         MyLib::PauseAndClearScreen();
-        ShowMainMenue();
+        ShowMainMenue(ClientFileName);
     }
-    static void _RunTheChoice(enMenuOptions choise)
+    static void _RunTheChoice(enMenuOptions choise,string ClientFileName)
     {
         system("clear");
         switch (choise)
         {
         case enMenuOptions::ShowClientsList:
         {
-            _ShowClientListScreen();
-            _GoToMainMenue();
+            _ShowClientListScreen(ClientFileName);
+            _GoToMainMenue(ClientFileName);
             break;
         }
 
         case enMenuOptions::AddClient:
         {
             _AddNewClientScreen();
-            _GoToMainMenue();
+            _GoToMainMenue(ClientFileName);
             break;
         }
 
         case enMenuOptions::RemoveClient:
         {
             _RemoveClientScreen();
-            _GoToMainMenue();
+            _GoToMainMenue(ClientFileName);
             break;
         }
 
         case enMenuOptions::UpdateClientInfo:
         {
             _UpdateClientinfoScreen();
-            _GoToMainMenue();
+            _GoToMainMenue(ClientFileName);
             break;
         }
 
         case enMenuOptions::FindClient:
         {
             _FindClientScreen();
-            _GoToMainMenue();
+            _GoToMainMenue(ClientFileName);
             break;
         }
 
         case enMenuOptions::TransactionOptions:
         {
             _TransactionScreen();
-            _GoToMainMenue();
+            _GoToMainMenue(ClientFileName);
             break;
         }
         case enMenuOptions::ManageUsers:
         {
             _MangeUsersScreen();
-            _GoToMainMenue();
+            _GoToMainMenue(ClientFileName);
             break;
         }
         case enMenuOptions::Logout:
@@ -95,11 +96,11 @@ private:
 
         cout << "Add New Client Screen";
     }
-    static void _ShowClientListScreen()
+    static void _ShowClientListScreen(string ClientFileName)
     {
         system("clear");
 
-        cout << "Show Client List Screen";
+        clsShowClientsList::ShowClientsList(ClientFileName);
     }
 
     static void _FindClientScreen()
@@ -136,7 +137,7 @@ private:
     }
 
 public:
-    static void ShowMainMenue()
+    static void ShowMainMenue(string ClientFileName)
     {
         system("clear");
         _DrawScreenHeader("Main Screen");
@@ -159,6 +160,6 @@ public:
         cout << setw(37) << left << "" << clsUtil::YELLOW << "===========================================\n"
              << clsUtil::RESET;
 
-        _RunTheChoice(static_cast<enMenuOptions>(_GetMenuChoice()));
+        _RunTheChoice(static_cast<enMenuOptions>(_GetMenuChoice()),ClientFileName);
     }
 };

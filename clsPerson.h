@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include "../../../MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
 #include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
@@ -21,7 +22,7 @@ class clsPerson {
         string GetLastName ()  const {return _LastName; };
         string GetEmail ()     const {return _Email; };
         string GetPhone ()     const {return _Phone; };
-        string GetFullName() {return _FirstName +" " +_LastName;}
+        string GetFullName()const  {return _FirstName +" " +_LastName;}
         void SetFirstName(string FirstName) { _FirstName = FirstName ;};
         void SetLastName(string LastName)   { _LastName = LastName ;}; 
         void SetPhone(string Phone)         { _Phone = Phone ;}; 

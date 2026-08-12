@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include "../../../MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
 #include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
@@ -442,8 +443,8 @@ public:
 
         vector<clsBankClient> vClients = clsBankClient::GetClientsList(ClientFileName);
 
-        cout << "\n\t\t\t\t\tClient List" << clsUtil::RED << " (" << clsUtil::YELLOW << vClients.size() << clsUtil::RED << ") "
-             << clsUtil::RESET << "Client(s).";
+        // cout << "\n\t\t\t\t\tClient List" << clsUtil::RED << " (" << clsUtil::YELLOW << vClients.size() << clsUtil::RED << ") "
+            //  << clsUtil::RESET << "Client(s).";
 
         cout << clsUtil::YELLOW << "\n_______________________________________________________";
         cout << "_________________________________________\n"
