@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include "clsBankClient.h"
+#include "clsMainScreen.h"
 using namespace std;
 void Check(clsBankClient Client){
     if (!Client.IsEmpty())
@@ -17,26 +18,7 @@ int main()
 {
     string ClientFileName = "Clients.txt";
 
-    clsBankClient Client1 = clsBankClient::Find("A102",ClientFileName);
-    Client1.SetAccountBalance(25.65);
-    Client1.Save(ClientFileName);
-    // Check(Client1);
-    // Client1.Print();
-    // clsBankClient::DeleteClient(ClientFileName);
-    // Check(Client1);
-
-    clsBankClient::ShowClientsList(ClientFileName);
-
-    // clsBankClient Client2 = clsBankClient::Find("A300",ClientFileName);
-    // Check(Client2);
-    // Client2.Print();
-    // Client2.DeleteClient();
-    // Check(Client2);
-    // Client2.Print();
-    
-    // clsBankClient Client3 = clsBankClient::AddNewClient(ClientFileName);
-    // Check(Client1);
-
+    clsMainScreen::ShowMainMenue();
     
     return 0;
 }
