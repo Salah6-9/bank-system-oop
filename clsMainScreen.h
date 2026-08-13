@@ -8,6 +8,7 @@
 #include "clsAddNewClientScreen.h"
 #include "clsDeleteClientScreen.h"
 #include "clsUpdateClientScreen.h"
+#include "clsFindClientScreen.h"
 
 
 class clsMainScreen : protected clsScreen
@@ -71,7 +72,7 @@ private:
 
         case enMenuOptions::FindClient:
         {
-            _FindClientScreen();
+            _FindClientScreen(ClientFileName);
             _GoToMainMenue(ClientFileName);
             break;
         }
@@ -107,11 +108,11 @@ private:
         clsShowClientsList::ShowClientsList(ClientFileName);
     }
 
-    static void _FindClientScreen()
+    static void _FindClientScreen(string ClientFileName)
     {
         system("clear");
 
-        cout << "_FindClientScreen";
+        clsFindClientScreen::ShowFindClientScreen(ClientFileName);
     }
     static void _UpdateClientinfoScreen(string ClientFileName)
     {
