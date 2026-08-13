@@ -142,29 +142,6 @@ private:
     {
         _AddDataLineToFile(_ConvertClientObjectToLine(*this), ClientFileName);
     }
-    //========================= Delete Client =========================
-
-    bool _Delete(string ClientFileName)
-    {
-
-        bool IsDelete = false;
-        vector<clsBankClient> _vClients = _LoadClientsDataFromFile(ClientFileName);
-        for (clsBankClient &c : _vClients)
-        {
-            if (c._AccountNumber == GetAccountNumber())
-            {
-                c._MarkToDelete = true;
-                IsDelete = true;
-                break;
-            }
-        }
-        if (IsDelete)
-        {
-            _SaveClientsDataToFile(_vClients, ClientFileName);
-            *this = _GetEmptyClientObject();
-        }
-        return (IsDelete);
-    }
 
     //============================ListClient ==============================================
 
@@ -375,6 +352,27 @@ public:
     }
     //========================= Delete Client =========================
 
+    bool Delete(string ClientFileName)
+    {
+
+        bool IsDelete = false;
+        vector<clsBankClient> _vClients = _LoadClientsDataFromFile(ClientFileName);
+        for (clsBankClient &c : _vClients)
+        {
+            if (c._AccountNumber == GetAccountNumber())
+            {
+                c._MarkToDelete = true;
+                IsDelete = true;
+                break;
+            }
+        }
+        if (IsDelete)
+        {
+            _SaveClientsDataToFile(_vClients, ClientFileName);
+            *this = _GetEmptyClientObject();
+        }
+        return (IsDelete);
+    }
     void DeleteClient()
     {
 
@@ -392,7 +390,7 @@ public:
 
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            if (CurrentClient._Delete("Clients.txt"))
+            if (CurrentClient.Delete("Clients.txt"))
             {
 
                 cout << "The client are deleted ";
@@ -421,7 +419,7 @@ public:
         CurrentClient.Print();
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            if (CurrentClient._Delete(ClientFileName))
+            if (CurrentClient.Delete(ClientFileName))
             {
 
                 cout << "The client are deleted ";
@@ -446,7 +444,7 @@ public:
         vector<clsBankClient> vClients = clsBankClient::GetClientsList(ClientFileName);
 
         // cout << "\n\t\t\t\t\tClient List" << clsUtil::RED << " (" << clsUtil::YELLOW << vClients.size() << clsUtil::RED << ") "
-            //  << clsUtil::RESET << "Client(s).";
+        //  << clsUtil::RESET << "Client(s).";
 
         cout << clsUtil::YELLOW << "\n_______________________________________________________";
         cout << "_________________________________________\n"
@@ -476,20 +474,20 @@ public:
         cout << clsUtil::YELLOW << "\n_______________________________________________________";
         cout << "_________________________________________\n"
              << endl;
- cout << clsUtil::YELLOW << "\n_______________________________________________________";
-        cout << "_________________________________________\n";        
-        double TotalBalances= GetTotalBalances(ClientFileName);
-        cout <<"\t\t\t\t Total Balances =" <<TotalBalances<<endl;
-        cout <<"\t\t\t\t  ("<<clsUtil::NumberToText(TotalBalances)<<") "<<endl;
+        cout << clsUtil::YELLOW << "\n_______________________________________________________";
+        cout << "_________________________________________\n";
+        double TotalBalances = GetTotalBalances(ClientFileName);
+        cout << "\t\t\t\t Total Balances =" << TotalBalances << endl;
+        cout << "\t\t\t\t  (" << clsUtil::NumberToText(TotalBalances) << ") " << endl;
     }
 
     static double GetTotalBalances(string ClientFileName)
     {
-        vector<clsBankClient>vClients = GetClientsList(ClientFileName);
-        double TotalBalance =0;
+        vector<clsBankClient> vClients = GetClientsList(ClientFileName);
+        double TotalBalance = 0;
         for (clsBankClient &Client : vClients)
         {
-            TotalBalance += Client._AccountBalance; 
+            TotalBalance += Client._AccountBalance;
         }
         return TotalBalance;
     }
