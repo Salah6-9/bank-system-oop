@@ -11,6 +11,7 @@
 #include "clsFindClientScreen.h"
 #include "clsDepositScreen.h"    
 #include "clsWithdrawScreen.h"    
+#include "clsTotalBalancesScreen.h"
 
 
 class clsTransactions : protected clsScreen
@@ -53,7 +54,7 @@ private:
         case enTransactionOptions::TotalBalances:
         {
 
-            _ShowTotalBalance();
+            _ShowTotalBalance(ClientFileName);
             _GoBackToTransactionMenu(ClientFileName);
         }
         break;
@@ -81,9 +82,9 @@ private:
     {
         clsWithdrawScreen::ShowWithdrawScreen(ClientFileName);
     }
-    static void _ShowTotalBalance()
+    static void _ShowTotalBalance(string ClientFileName)
     {
-        cout << "Total Balance Screen Comming Soon :)";
+        clsTotalBalancesScreen::ShowTotalBalance(ClientFileName);
     }
 
 public:
