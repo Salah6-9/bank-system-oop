@@ -405,12 +405,13 @@ public:
 
     static void DeleteClient(string ClientFileName)
     {
-        string AccNbr;
+        string AccNbr="";
         do
         {
 
             AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
         } while (!IsClientExist(AccNbr, ClientFileName));
+
         clsBankClient CurrentClient = Find(AccNbr, ClientFileName);
         CurrentClient.Print();
         cout << "Delete Client \n";
