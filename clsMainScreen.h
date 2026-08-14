@@ -9,6 +9,8 @@
 #include "clsDeleteClientScreen.h"
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
+#include "clsTransactions.h"
+
 
 
 class clsMainScreen : protected clsScreen
@@ -79,7 +81,7 @@ private:
 
         case enMenuOptions::TransactionOptions:
         {
-            _TransactionScreen();
+            _TransactionScreen(ClientFileName);
             _GoToMainMenue(ClientFileName);
             break;
         }
@@ -125,10 +127,10 @@ private:
         system("clear");
         clsDeleteClientScreen::ShowDeleteClientScreen(ClientFileName);
     }
-    static void _TransactionScreen()
+    static void _TransactionScreen(string ClientFileName)
     {
         system("clear");
-        cout << "_TransactionScreen";
+        clsTransactions::ShowTransactionsMenuScreen(ClientFileName); // Updated to pass client file name
     }
     static void _MangeUsersScreen()
     {
@@ -144,7 +146,7 @@ private:
 public:
     static void ShowMainMenue(string ClientFileName)
     {
-        system("clear");
+        system("clear");                    
         _DrawScreenHeader("Main Screen");
 
 

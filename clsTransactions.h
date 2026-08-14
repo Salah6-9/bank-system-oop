@@ -1,0 +1,128 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "../../../MyLibrary/MyLib.h"
+#include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
+#include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+#include "clsShowClientsList.h"
+#include "clsAddNewClientScreen.h"
+#include "clsDeleteClientScreen.h"
+#include "clsUpdateClientScreen.h"
+#include "clsFindClientScreen.h"
+
+class clsTransactions : protected clsScreen
+{
+private:
+    enum enTransactionOptions
+    {
+        Deposit = 1,
+        Withdraw,
+        TotalBalances,
+        BackToMainMenu
+    };
+
+    static enTransactionOptions _GetTransactionChoice()
+    {
+        int choice = MyLib::Read_num_in_range("Enter your choice (1-4): ", 1, 4);
+        return static_cast<enTransactionOptions>(choice);
+    }
+
+    static void _RunTheChoiceOfTransaction(enTransactionOptions choise, string ClientFileName)
+    {
+        system("clear");
+        switch (choise)
+        {
+        case enTransactionOptions::Deposit:
+        {
+            _ShowDepositScreen();
+            _GoBackToTransactionMenu(ClientFileName);
+        }
+        break;
+
+        case enTransactionOptions::Withdraw:
+        {
+
+            _ShowWithdrawScreen();
+            _GoBackToTransactionMenu(ClientFileName);
+        }
+        break;
+
+        case enTransactionOptions::TotalBalances:
+        {
+
+            _ShowTotalBalance();
+            _GoBackToTransactionMenu(ClientFileName);
+        }
+        break;
+
+        case enTransactionOptions::BackToMainMenu:
+        {
+            return;
+        }
+
+        default:
+            break;
+        }
+    }
+    static void _GoBackToTransactionMenu(string ClientFileName)
+    {
+        MyLib::PauseAndClearScreen();
+        ShowTransactionsMenuScreen(ClientFileName);
+    }
+
+    static void _ShowDepositScreen()
+    {
+        cout << "Deposit Screen Comming Soon :)";
+    }
+    static void _ShowWithdrawScreen()
+    {
+        cout << "Withdraw Screen Comming Soon :)";
+    }
+    static void _ShowTotalBalance()
+    {
+        cout << "Total Balance Screen Comming Soon :)";
+    }
+
+public:
+    static void ShowTransactionsMenuScreen(string ClientFileName)
+    {
+        system("clear");
+        _DrawScreenHeader("Transactions Screen");
+
+        cout << setw(37) << left << ""
+             << clsUtil::YELLOW << "===========================================\n"
+             << clsUtil::RESET;
+
+        cout << setw(37) << left << ""
+             << clsUtil::CYAN << "             Transactions Menu             \n"
+             << clsUtil::RESET;
+
+        cout << setw(37) << left << ""
+             << clsUtil::YELLOW << "===========================================\n"
+             << clsUtil::RESET;
+
+        cout << setw(37) << left << ""
+             << clsUtil::GREEN << "\t[1] " << clsUtil::RESET
+             << "Deposit.\n";
+
+        cout << setw(37) << left << ""
+             << clsUtil::RED << "\t[2] " << clsUtil::RESET
+             << "Withdraw.\n";
+
+        cout << setw(37) << left << ""
+             << clsUtil::MAGENTA << "\t[3] " << clsUtil::RESET
+             << "Total Balances.\n";
+
+        cout << setw(37) << left << ""
+             << clsUtil::BLUE << "\t[4] " << clsUtil::RESET
+             << "Back to Main Menu.\n";
+
+        cout << setw(37) << left << ""
+             << clsUtil::YELLOW << "===========================================\n"
+             << clsUtil::RESET;
+
+        _RunTheChoiceOfTransaction(
+            _GetTransactionChoice(),
+            ClientFileName);
+    }
+};
