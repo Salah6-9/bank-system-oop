@@ -492,4 +492,14 @@ public:
         }
         return TotalBalance;
     }
+
+
+void Deposit(double Amount,string ClientFileName){
+    _AccountBalance += Amount;
+    Save(ClientFileName);
+}
+void Withdraw(double Amount,string ClientFileName){
+    _AccountBalance -= Amount;
+    Save(ClientFileName);
+}
 };
