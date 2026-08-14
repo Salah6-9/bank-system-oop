@@ -10,7 +10,7 @@
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
 #include "clsTransactions.h"
-
+#include "clsManageUsersScreen.h"
 
 
 class clsMainScreen : protected clsScreen
@@ -135,7 +135,7 @@ private:
     static void _MangeUsersScreen()
     {
         system("clear");
-        cout << "_MangeUsersScreen";
+        clsManageUsersScreen::ShowManageUsersMenuScreen();
     }
     static void _LoginScreen()
     {

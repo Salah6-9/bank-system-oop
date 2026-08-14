@@ -1,0 +1,163 @@
+#pragma once
+#include <iostream>
+#include <iomanip>
+#include "clsScreen.h"
+#include "../../../MyLibrary/MyLib.h"
+#include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
+#include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+
+class clsManageUsersScreen : protected clsScreen
+{
+private:
+    enum enManageUsersOption
+    {
+        enListUsers = 1,
+        enAddNewUser,
+        enDeleteUsers,
+        enUpdateUsers,
+        enFindUsers,
+        enBackToMainMenu,
+    };
+    static short _GetManageUsersOption()
+    {
+        int choice = MyLib::Read_num_in_range("Enter your choice (1-6): ", 1, 6);
+        return choice;
+    }
+    
+    static void _RunManageUsersChoice(enManageUsersOption choise)
+    {
+        system("clear");
+        switch (choise)
+        {
+        case enManageUsersOption::enListUsers:
+        {
+            _ShowUsersDetails();
+            _GoBackToManageUsersMenu();
+            break;
+        }
+
+        case enManageUsersOption::enAddNewUser:
+        {
+
+            _ShowAddNewUsersScreen();
+            _GoBackToManageUsersMenu();
+            break;
+        }
+
+        case enManageUsersOption::enDeleteUsers:
+        {
+
+            _ShowDeleteUserScreen();
+            _GoBackToManageUsersMenu();
+            break;
+        }
+
+        case enManageUsersOption::enUpdateUsers:
+        {
+            _ShowUpdateUserScreen();
+            _GoBackToManageUsersMenu();
+            break;
+        }
+
+        case enManageUsersOption::enFindUsers:
+        {
+
+            _ShowFindUserScreen();
+            _GoBackToManageUsersMenu();
+            break;
+        }
+
+        case enManageUsersOption::enBackToMainMenu:
+        {
+            return;
+        }
+        }
+    }
+
+    static void _GoBackToManageUsersMenu()
+    {
+        MyLib::PauseAndClearScreen();
+        ShowManageUsersMenuScreen();
+    }
+    
+    static void _ShowUsersDetails()
+    {
+        system("clear");
+        cout << "show user details Comming Soon :)";
+    }
+
+    static void _ShowAddNewUsersScreen()
+    {
+        system("clear");
+        cout << "Add New User Comming Soon :)";
+    }
+
+    static void _ShowDeleteUserScreen()
+    {
+        system("clear");
+        cout << "Delete User Comming Soon :)";
+    }
+
+    static void _ShowUpdateUserScreen()
+    {
+        system("clear");
+        cout << "Update User Comming Soon :)";
+    }
+
+    static void _ShowFindUserScreen()
+    {
+        system("clear");
+        cout << "Find User Comming Soon :)";
+    }
+
+public:
+static void ShowManageUsersMenuScreen()
+{
+    system("clear");
+    _DrawScreenHeader("Manage Users Screen");
+
+    cout << setw(37) << left << ""
+         << clsUtil::YELLOW << "===========================================\n"
+         << clsUtil::RESET;
+
+    cout << setw(37) << left << ""
+         << clsUtil::CYAN << "            Manage Users Menu             \n"
+         << clsUtil::RESET;
+
+    cout << setw(37) << left << ""
+         << clsUtil::YELLOW << "===========================================\n"
+         << clsUtil::RESET;
+
+    cout << setw(37) << left << ""
+         << clsUtil::GREEN << "\t[1] " << clsUtil::RESET
+         << "List Users.\n";
+
+    cout << setw(37) << left << ""
+         << clsUtil::GREEN << "\t[2] " << clsUtil::RESET
+         << "Add New User.\n";
+
+    cout << setw(37) << left << ""
+         << clsUtil::RED << "\t[3] " << clsUtil::RESET
+         << "Delete Users.\n";
+
+    cout << setw(37) << left << ""
+         << clsUtil::MAGENTA << "\t[4] " << clsUtil::RESET
+         << "Update Users.\n";
+
+    cout << setw(37) << left << ""
+         << clsUtil::CYAN << "\t[5] " << clsUtil::RESET
+         << "Find Users.\n";
+
+    cout << setw(37) << left << ""
+         << clsUtil::BLUE << "\t[6] " << clsUtil::RESET
+         << "Back to Main Menu.\n";
+
+    cout << setw(37) << left << ""
+         << clsUtil::YELLOW << "===========================================\n"
+         << clsUtil::RESET;
+
+    _RunManageUsersChoice(
+        static_cast<enManageUsersOption>(_GetManageUsersOption())
+    );
+}
+};
