@@ -405,7 +405,7 @@ public:
 
     static void DeleteClient(string ClientFileName)
     {
-        string AccNbr="";
+        string AccNbr = "";
         do
         {
 
@@ -493,13 +493,23 @@ public:
         return TotalBalance;
     }
 
+    void Deposit(double Amount, string ClientFileName)
+    {
+        _AccountBalance += Amount;
+        Save(ClientFileName);
+    }
+    bool Withdraw(double Amount, string ClientFileName)
+    {
+        if (Amount <= _AccountBalance)
+        {
 
-void Deposit(double Amount,string ClientFileName){
-    _AccountBalance += Amount;
-    Save(ClientFileName);
-}
-void Withdraw(double Amount,string ClientFileName){
-    _AccountBalance -= Amount;
-    Save(ClientFileName);
-}
+            _AccountBalance -= Amount;
+            Save(ClientFileName);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 };

@@ -10,6 +10,8 @@
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
 #include "clsDepositScreen.h"    
+#include "clsWithdrawScreen.h"    
+
 
 class clsTransactions : protected clsScreen
 {
@@ -43,7 +45,7 @@ private:
         case enTransactionOptions::Withdraw:
         {
 
-            _ShowWithdrawScreen();
+            _ShowWithdrawScreen(ClientFileName);
             _GoBackToTransactionMenu(ClientFileName);
         }
         break;
@@ -75,9 +77,9 @@ private:
     {
         clsDepositScreen::ShowDepositScreen(ClientFileName);
     }
-    static void _ShowWithdrawScreen()
+    static void _ShowWithdrawScreen(string ClientFileName)
     {
-        cout << "Withdraw Screen Comming Soon :)";
+        clsWithdrawScreen::ShowWithdrawScreen(ClientFileName);
     }
     static void _ShowTotalBalance()
     {

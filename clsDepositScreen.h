@@ -1,15 +1,8 @@
 #pragma once
 #include <iostream>
 #include "clsClientScreen.h"
-#include "../../../MyLibrary/MyLib.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
-#include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
-#include "clsShowClientsList.h"
-#include "clsAddNewClientScreen.h"
-#include "clsDeleteClientScreen.h"
-#include "clsUpdateClientScreen.h"
-#include "clsFindClientScreen.h"
-// #include "clsBankClient.h" becuase its include in clsClientScreen.h
+#include "clsBankClient.h" 
 
 class clsDepositScreen : protected clsClientScreen
 {
