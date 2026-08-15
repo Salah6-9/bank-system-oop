@@ -1,0 +1,269 @@
+#pragma once
+#include <iostream>
+#include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
+#include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
+#include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+#include "clsPerson.h"
+#include "../../../MyLibrary/MyLib.h"
+
+#include <ctime>
+#include <string>
+#include <vector>
+#include <fstream>
+#include <iomanip>
+#include <limits>
+
+class clsUser : public clsPerson
+{
+private:
+    enum enMode
+    {
+        EmptyMode = 0,
+        UpdateMode,
+        AddMode
+    };
+    enMode _Mode;
+    string _UserName;
+    string _Password;
+    int _Permissions;
+    bool _MarkForDelete = false;
+
+    static clsUser _ConvertUserLinetoRecord(const string &line, const string &delm = "#//#")
+    {
+        vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
+        if (splitedValue.size() < 7)
+        {
+            return _GetEmptyUserObject();
+        }
+        return clsUser(enMode::UpdateMode, splitedValue[0], splitedValue[1],
+                       splitedValue[2], splitedValue[3],
+                       splitedValue[4], splitedValue[5], stoi(splitedValue[6]));
+    }
+    static string _ConvertUserObjectToLine(clsUser user, string delm = "#//#")
+    {
+
+        string line = "";
+        line += user.GetFirstName() + delm;
+        line += user.GetLastName() + delm;
+        line += user.GetEmail() + delm;
+        line += user.GetPhone() + delm;
+        line += user._UserName + delm;
+        line += user._Password + delm;
+        line += to_string(user._Permissions);
+
+        return line;
+    }
+
+    static void _SaveUsersDataToFile(vector<clsUser> &vUsers, string UsersFileName)
+    {
+
+        fstream MyFile;
+        MyFile.open(UsersFileName, ios::out); // Overwrite Mode
+        if (MyFile.is_open())
+        {
+            string DataLine;
+            for (clsUser &user : vUsers)
+            {
+                if (!user._MarkForDelete)
+                {
+
+                    DataLine = _ConvertUserObjectToLine(user);
+                    MyFile << DataLine << endl;
+                }
+            }
+            MyFile.close();
+        }
+    }
+
+    static vector<clsUser> _LoadUsersDataFromFile(string UsersFileName)
+    {
+
+        vector<clsUser> vUsers;
+        fstream MyFile;
+        MyFile.open(UsersFileName, ios::in);
+        if (MyFile.is_open())
+        {
+            string Line;
+            while (getline(MyFile, Line))
+            {
+                if (MyString::TrimSpaces(Line).empty())
+                    continue;
+                clsUser u = _ConvertUserLinetoRecord(Line, "#//#");
+                if (!(u._Mode == enMode::EmptyMode))
+                    vUsers.push_back(u);
+            }
+        }
+        MyFile.close();
+
+        return vUsers;
+    }
+
+    void _Update(string UsersFileName)
+    {
+        vector<clsUser> _vUsers = _LoadUsersDataFromFile(UsersFileName);
+
+        for (clsUser &u : _vUsers)
+        {
+            if (u._UserName == GetUserName())
+            {
+                u = *this;
+                break;
+            }
+        }
+        _SaveUsersDataToFile(_vUsers, UsersFileName);
+    }
+
+    void _AddNew(string UsersFileName)
+    {
+        _AddDataLineToFile(_ConvertUserObjectToLine(*this), UsersFileName);
+    }
+
+    void _AddDataLineToFile(string stDataLine, string UsersFileName)
+    {
+        fstream MyFile;
+        MyFile.open(UsersFileName, ios::out | ios::app);
+
+        if (MyFile.is_open())
+        {
+            MyFile << stDataLine << endl;
+            MyFile.close();
+        }
+    }
+
+    static clsUser _GetEmptyUserObject()
+    {
+        return clsUser(enMode::EmptyMode, "", "", "", "", "", "", 0);
+    }
+
+public:
+    clsUser(enMode Mode, string FirstName, string LastName, string Email,
+            string Phone, string UserName, string Password, int Permission)
+        : clsPerson(FirstName, LastName, Email, Phone)
+    {
+        _UserName = UserName;
+        _Password = Password;
+        _Permissions = Permission;
+        _Mode = Mode;
+    }
+    bool MarkedForDeleted() const { return _MarkForDelete; }
+    string GetUserName() const { return _UserName; }
+    string GetPassword() const { return _Password; }
+    int GetPermission() const { return _Permissions; }
+
+    void SetUserName(string UserName) { _UserName = UserName; }
+    void SetPassword(string Password) { _Password = Password; }
+    void SetPermission(int Permission) { _Permissions = Permission; }
+
+    bool IsEmpty() const { return _Mode == EmptyMode; }
+    static bool IsUserExist(string UserName, string UsersFileName)
+    {
+        clsUser User = Find(UserName, UsersFileName);
+        return (!User.IsEmpty());
+    }
+
+    static clsUser Find(string UserName, string UsersFileName)
+    {
+        fstream MyFile;
+        MyFile.open(UsersFileName, ios::in);
+        if (MyFile.is_open())
+        {
+            string Line;
+            while (getline(MyFile, Line))
+            {
+                clsUser User = _ConvertUserLinetoRecord(Line);
+                if (User._UserName == UserName)
+                {
+                    MyFile.close();
+                    return User;
+                }
+            }
+            MyFile.close();
+        }
+        return _GetEmptyUserObject();
+    }
+    static clsUser Find(string UserName, string Password, string UsersFileName)
+    {
+        fstream MyFile;
+        MyFile.open(UsersFileName, ios::in);
+        if (MyFile.is_open())
+        {
+            string Line;
+            while (getline(MyFile, Line))
+            {
+                clsUser User = _ConvertUserLinetoRecord(Line);
+                if (User._UserName == UserName && User._Password == Password)
+                {
+                    MyFile.close();
+                    return User;
+                }
+            }
+            MyFile.close();
+        }
+        return _GetEmptyUserObject();
+    }
+
+    enum enSaveResults
+    {
+        svFailedEmptyObject = 0,
+        svSucceeded = 1,
+        svFailedUserExists = 2
+    };
+
+    enSaveResults Save(string UsersFileName)
+    {
+        switch (_Mode)
+        {
+        case enMode::EmptyMode:
+            return enSaveResults::svFailedEmptyObject;
+        case enMode::UpdateMode:
+            _Update(UsersFileName);
+            return enSaveResults::svSucceeded;
+        case enMode::AddMode:
+            if (IsUserExist(_UserName, UsersFileName))
+            {
+
+                return enSaveResults::svFailedUserExists;
+            }
+            else
+            {
+                _AddNew(UsersFileName);
+                _Mode = enMode::UpdateMode;
+                return enSaveResults::svSucceeded;
+            }
+
+        default:
+            return enSaveResults::svFailedEmptyObject;
+        }
+    }
+
+    bool Delete(string UsersFileName)
+    {
+
+        bool IsDelete = false;
+        vector<clsUser> _vUsers = _LoadUsersDataFromFile(UsersFileName);
+        for (clsUser &u : _vUsers)
+        {
+            if (u._UserName == GetUserName())
+            {
+                u._MarkForDelete = true;
+                IsDelete = true;
+                break;
+            }
+        }
+        if (IsDelete)
+        {
+            _SaveUsersDataToFile(_vUsers, UsersFileName);
+            *this = _GetEmptyUserObject();
+        }
+        return (IsDelete);
+    }
+    static clsUser GetAddNewUserObject(string UserName)
+    {
+        return clsUser(enMode::AddMode, "", "", "", "", UserName, "", 0);
+    }
+
+    static vector<clsUser> GetUsersList(string UsersFileName)
+    {
+        return _LoadUsersDataFromFile(UsersFileName);
+    }
+};
