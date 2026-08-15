@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include "clsScreen.h"
+#include "clsListUsersScreen.h"
 #include "../../../MyLibrary/MyLib.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
@@ -24,15 +25,15 @@ private:
         return choice;
     }
     
-    static void _RunManageUsersChoice(enManageUsersOption choise)
+    static void _RunManageUsersChoice(enManageUsersOption choise,string UserFileName)
     {
         system("clear");
         switch (choise)
         {
         case enManageUsersOption::enListUsers:
         {
-            _ShowUsersDetails();
-            _GoBackToManageUsersMenu();
+            _ShowUsersDetails(UserFileName);
+            _GoBackToManageUsersMenu(UserFileName);
             break;
         }
 
@@ -40,7 +41,7 @@ private:
         {
 
             _ShowAddNewUsersScreen();
-            _GoBackToManageUsersMenu();
+            _GoBackToManageUsersMenu(UserFileName);
             break;
         }
 
@@ -48,14 +49,14 @@ private:
         {
 
             _ShowDeleteUserScreen();
-            _GoBackToManageUsersMenu();
+            _GoBackToManageUsersMenu(UserFileName);
             break;
         }
 
         case enManageUsersOption::enUpdateUsers:
         {
             _ShowUpdateUserScreen();
-            _GoBackToManageUsersMenu();
+            _GoBackToManageUsersMenu(UserFileName);
             break;
         }
 
@@ -63,7 +64,7 @@ private:
         {
 
             _ShowFindUserScreen();
-            _GoBackToManageUsersMenu();
+            _GoBackToManageUsersMenu(UserFileName);
             break;
         }
 
@@ -74,16 +75,16 @@ private:
         }
     }
 
-    static void _GoBackToManageUsersMenu()
+    static void _GoBackToManageUsersMenu(string UserFileName)
     {
         MyLib::PauseAndClearScreen();
-        ShowManageUsersMenuScreen();
+        ShowManageUsersMenuScreen(UserFileName);
     }
     
-    static void _ShowUsersDetails()
+    static void _ShowUsersDetails(string UserFileName)
     {
         system("clear");
-        cout << "show user details Comming Soon :)";
+        clsListUsersScreen::ShowUsersList(UserFileName);
     }
 
     static void _ShowAddNewUsersScreen()
@@ -111,7 +112,7 @@ private:
     }
 
 public:
-static void ShowManageUsersMenuScreen()
+static void ShowManageUsersMenuScreen(string UsersFileName)
 {
     system("clear");
     _DrawScreenHeader("Manage Users Screen");
@@ -157,7 +158,7 @@ static void ShowManageUsersMenuScreen()
          << clsUtil::RESET;
 
     _RunManageUsersChoice(
-        static_cast<enManageUsersOption>(_GetManageUsersOption())
-    );
+        static_cast<enManageUsersOption>(_GetManageUsersOption()),UsersFileName);
+
 }
 };

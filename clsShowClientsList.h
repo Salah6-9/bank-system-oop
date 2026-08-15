@@ -4,6 +4,7 @@
 #include "clsScreen.h"
 #include <iomanip>
 
+
 class clsShowClientsList : protected clsScreen
 {
 private:
@@ -16,7 +17,7 @@ private:
         cout << clsUtil::RED << "| " << clsUtil::RESET << setw(10) << left << Client.GetPinCode();
         cout << clsUtil::RED << "| " << clsUtil::RESET << setw(12) << left << Client.GetAccountBalance();
     }
-
+    
 public:
     static void ShowClientsList(string ClientFileName)
     {

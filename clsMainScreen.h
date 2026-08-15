@@ -33,13 +33,13 @@ private:
         short choice = clsInputValidate::Read_num_in_range(1, 8, "Enter your choice (1-8): ");
         return (choice);
     }
-    static void _GoToMainMenue(string ClientFileName)
+    static void _GoToMainMenue(string ClientFileName,string UsreFileName)
     {
 
         MyLib::PauseAndClearScreen();
-        ShowMainMenue(ClientFileName);
+        ShowMainMenue(ClientFileName,UsreFileName);
     }
-    static void _RunTheChoice(enMenuOptions choise,string ClientFileName)
+    static void _RunTheChoice(enMenuOptions choise,string ClientFileName,string UserFileName)
     {
         system("clear");
         switch (choise)
@@ -47,48 +47,48 @@ private:
         case enMenuOptions::ShowClientsList:
         {
             _ShowClientListScreen(ClientFileName);
-            _GoToMainMenue(ClientFileName);
+            _GoToMainMenue(ClientFileName,UserFileName);
             break;
         }
 
         case enMenuOptions::AddClient:
         {
             _AddNewClientScreen(ClientFileName);
-            _GoToMainMenue(ClientFileName);
+            _GoToMainMenue(ClientFileName,UserFileName);
             break;
         }
 
         case enMenuOptions::RemoveClient:
         {
             _RemoveClientScreen(ClientFileName);
-            _GoToMainMenue(ClientFileName);
+            _GoToMainMenue(ClientFileName,UserFileName);
             break;
         }
 
         case enMenuOptions::UpdateClientInfo:
         {
             _UpdateClientinfoScreen(ClientFileName);
-            _GoToMainMenue(ClientFileName);
+            _GoToMainMenue(ClientFileName,UserFileName);
             break;
         }
 
         case enMenuOptions::FindClient:
         {
             _FindClientScreen(ClientFileName);
-            _GoToMainMenue(ClientFileName);
+            _GoToMainMenue(ClientFileName,UserFileName);
             break;
         }
 
         case enMenuOptions::TransactionOptions:
         {
             _TransactionScreen(ClientFileName);
-            _GoToMainMenue(ClientFileName);
+            _GoToMainMenue(ClientFileName,UserFileName);
             break;
         }
         case enMenuOptions::ManageUsers:
         {
-            _MangeUsersScreen();
-            _GoToMainMenue(ClientFileName);
+            _MangeUsersScreen(UserFileName);
+            _GoToMainMenue(ClientFileName,UserFileName);
             break;
         }
         case enMenuOptions::Logout:
@@ -132,10 +132,10 @@ private:
         system("clear");
         clsTransactions::ShowTransactionsMenuScreen(ClientFileName); // Updated to pass client file name
     }
-    static void _MangeUsersScreen()
+    static void _MangeUsersScreen(string UsreFileName)
     {
         system("clear");
-        clsManageUsersScreen::ShowManageUsersMenuScreen();
+        clsManageUsersScreen::ShowManageUsersMenuScreen(UsreFileName);
     }
     static void _LoginScreen()
     {
@@ -144,7 +144,7 @@ private:
     }
 
 public:
-    static void ShowMainMenue(string ClientFileName)
+    static void ShowMainMenue(string ClientFileName,string UsreFileName)
     {
         system("clear");                    
         _DrawScreenHeader("Main Screen");
@@ -167,6 +167,6 @@ public:
         cout << setw(37) << left << "" << clsUtil::YELLOW << "===========================================\n"
              << clsUtil::RESET;
 
-        _RunTheChoice(static_cast<enMenuOptions>(_GetMenuChoice()),ClientFileName);
+        _RunTheChoice(static_cast<enMenuOptions>(_GetMenuChoice()),ClientFileName,UsreFileName);
     }
 };

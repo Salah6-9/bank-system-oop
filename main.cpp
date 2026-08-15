@@ -17,8 +17,9 @@ int main()
 
 {
     string ClientFileName = "Clients.txt";
+    string UserFileName = "Users.txt";
 
-    clsMainScreen::ShowMainMenue(ClientFileName );
+    clsMainScreen::ShowMainMenue(ClientFileName,UserFileName );
 
     
     return 0;
