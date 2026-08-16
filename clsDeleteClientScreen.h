@@ -9,6 +9,11 @@ class clsDeleteClientScreen : protected clsClientScreen
 public:
     static void ShowDeleteClientScreen(string ClientFileName)
     {
+        if (!CheckAccessRights(clsUser::enPermissions::eDeleteClient))
+        {
+             return;
+        }
+
         _DrawScreenHeader("\t Delete Screen");
         string AccNbr = _ReadExistingAccountNumber(ClientFileName);
 
@@ -23,13 +28,16 @@ public:
             {
 
                 cout << "The Client Deleted Successfully :-) ";
-                _PrintClient(CurrentClient);
             }
             else
             {
 
-                cout << "The Delete Operation are canceld ";
+                cout << "\nThe Delete Operation Failed!\n";
             }
+        }
+        else
+        {
+            cout << "\nThe Delete Operation Was Canceled.\n";
         }
     }
 };

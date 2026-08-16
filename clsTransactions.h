@@ -91,6 +91,11 @@ public:
     static void ShowTransactionsMenuScreen(string ClientFileName)
     {
         system("clear");
+        if (!CheckAccessRights(clsUser::enPermissions::eTransaction))
+        {
+             return;// this will exit the function and it will not continue
+        }
+
         _DrawScreenHeader("Transactions Screen");
 
         cout << setw(37) << left << ""

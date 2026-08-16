@@ -14,6 +14,11 @@ private:
 public:
     static void ShowFindClientScreen(string ClientFileName)
     {
+        if (!CheckAccessRights(clsUser::enPermissions::eFindClient))
+        {
+             return;
+        }
+
         _DrawScreenHeader("Find Client Screen");
         string AccNbr = _ReadExistingAccountNumber(ClientFileName);
         

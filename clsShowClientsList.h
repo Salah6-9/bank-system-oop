@@ -4,6 +4,7 @@
 #include "clsScreen.h"
 #include <iomanip>
 
+
 class clsShowClientsList : protected clsScreen
 {
 private:
@@ -16,10 +17,15 @@ private:
         cout << clsUtil::RED << "| " << clsUtil::RESET << setw(10) << left << Client.GetPinCode();
         cout << clsUtil::RED << "| " << clsUtil::RESET << setw(12) << left << Client.GetAccountBalance();
     }
-
+    
 public:
     static void ShowClientsList(string ClientFileName)
     {
+       
+        if (!CheckAccessRights(clsUser::enPermissions::eClientListe))
+        {
+             return;// this will exit the function and it will not continue
+        }
         vector<clsBankClient> vClients = clsBankClient::GetClientsList(ClientFileName);
 
         string SubTitle = "\t    (" + to_string(vClients.size()) + ") Client(s).";

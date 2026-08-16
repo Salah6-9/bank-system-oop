@@ -64,7 +64,12 @@ public:
 
     static void ShowAddNewClientScreen(string ClientFileName)
     {
-        _DrawScreenHeader("\t Add New Client Screen");
+        if (!CheckAccessRights(clsUser::enPermissions::eAddNewClient))
+        {
+             return;
+        }
+
+        _DrawScreenHeader("Add New Client Screen");
         AddNewClient(ClientFileName);
     }
 };
