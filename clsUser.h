@@ -34,7 +34,7 @@ private:
         vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
         if (splitedValue.size() < 7)
         {
-            return _GetEmptyUserObject();
+            return GetEmptyUserObject();
         }
         return clsUser(enMode::UpdateMode, splitedValue[0], splitedValue[1],
                        splitedValue[2], splitedValue[3],
@@ -131,12 +131,12 @@ private:
         }
     }
 
-    static clsUser _GetEmptyUserObject()
+    
+    public:
+    static clsUser GetEmptyUserObject()
     {
         return clsUser(enMode::EmptyMode, "", "", "", "", "", "", 0);
     }
-
-public:
     enum enPermissions
     {
         eAll = -1,              // (11111111)
@@ -192,7 +192,7 @@ public:
             }
             MyFile.close();
         }
-        return _GetEmptyUserObject();
+        return GetEmptyUserObject();
     }
     static clsUser Find(string UserName, string Password, string UsersFileName)
     {
@@ -212,7 +212,7 @@ public:
             }
             MyFile.close();
         }
-        return _GetEmptyUserObject();
+        return GetEmptyUserObject();
     }
 
     enum enSaveResults
@@ -267,7 +267,7 @@ public:
         if (IsDelete)
         {
             _SaveUsersDataToFile(_vUsers, UsersFileName);
-            *this = _GetEmptyUserObject();
+            *this = GetEmptyUserObject();
         }
         return (IsDelete);
     }

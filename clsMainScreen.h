@@ -11,6 +11,7 @@
 #include "clsFindClientScreen.h"
 #include "clsTransactions.h"
 #include "clsManageUsersScreen.h"
+#include "Global.h"
 
 
 class clsMainScreen : protected clsScreen
@@ -92,7 +93,7 @@ private:
             break;
         }
         case enMenuOptions::Logout:
-            _LoginScreen();
+            _Logout();
             break;
         }
     }
@@ -137,10 +138,11 @@ private:
         system("clear");
         clsManageUsersScreen::ShowManageUsersMenuScreen(UsreFileName);
     }
-    static void _LoginScreen()
+    static void _Logout()
     {
         system("clear");
-        cout << "_LoginScreen";
+        CurrentUser =clsUser::GetEmptyUserObject();
+
     }
 
 public:
