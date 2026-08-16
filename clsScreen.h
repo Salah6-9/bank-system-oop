@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+#include "../../../MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
 #include "Global.h"
 #include "clsUser.h"
 using namespace std;
@@ -21,8 +22,11 @@ protected:
                     << setw(37) << internal << "" << "\t\t" << clsUtil::RED << SubTitle << clsUtil::RESET;
           }
           cout << "\n"
-               << setw(37) << left << "" << clsUtil::YELLOW << "___________________________________________\n\n"
+               << setw(37) << left << "" << clsUtil::YELLOW << "___________________________________________\n"
                << clsUtil::RESET;
+
+          cout << setw(37) << left << "" << "User : "<<CurrentUser.GetUserName()<<endl;
+          cout << setw(37) << left << "" << "Date : "<<clsDate::DateToString(clsDate())<<endl;  
      }
 
  static bool CheckAccessRights(clsUser::enPermissions Permission)
