@@ -3,6 +3,7 @@
 #include "clsUser.h"
 #include <iostream>
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
+#include "../../../MyLibrary/modules/MyFile.h"
 #include "clsMainScreen.h"
 #include "Global.h"
 #include <iomanip>
@@ -10,9 +11,9 @@
 class clsLoginScreen : protected clsScreen
 {
 private:
-    static bool _Login(string ClientFileName, string UserFileName)
+   
+    static bool _Login(string ClientFileName, string UserFileName, string LogFileName)
     {
-
         bool LoginFailed = false;
         string UserName, PassWord;
         short FaildLoginCount = 0;
@@ -38,14 +39,16 @@ private:
             LoginFailed = CurrentUser.IsEmpty();
 
         } while (LoginFailed);
+
+       CurrentUser.RegisterLogin(LogFileName);
         clsMainScreen::ShowMainMenue(ClientFileName, UserFileName);
         return true;
     }
 
 public:
-    static bool ShowLoginScreen(string ClientFileName, string UserFileName)
+    static bool ShowLoginScreen(string ClientFileName, string UserFileName, string LogFileName = "LoginRegister.txt")
     {
         _DrawScreenHeader("Login Screen");
-        return _Login(ClientFileName, UserFileName);
+        return _Login(ClientFileName, UserFileName, LogFileName);
     }
 };

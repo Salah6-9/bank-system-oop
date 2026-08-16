@@ -28,7 +28,15 @@ private:
     string _Password;
     int _Permissions;
     bool _MarkForDelete = false;
+    string _PrepareLoginLogLine(string delm = "#//#") const
+    {
+        string line = "";
+        line += clsDate::GetSystemDateTimeString() + delm;
+        line += GetUserName() + delm;
+        line += to_string(GetPermission());
 
+        return line;
+    }
     static clsUser _ConvertUserLinetoRecord(const string &line, const string &delm = "#//#")
     {
         vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
@@ -119,7 +127,7 @@ private:
         _AddDataLineToFile(_ConvertUserObjectToLine(*this), UsersFileName);
     }
 
-    void _AddDataLineToFile(string stDataLine, string UsersFileName)
+    static void _AddDataLineToFile(string stDataLine, string UsersFileName)
     {
         fstream MyFile;
         MyFile.open(UsersFileName, ios::out | ios::app);
@@ -286,5 +294,11 @@ public:
             return true;
 
         return ((this->_Permissions & PermissionsToCheck) == PermissionsToCheck);
+    }
+
+    void RegisterLogin(string LogFileName)
+    {
+        string DataLine = _PrepareLoginLogLine();
+        _AddDataLineToFile(DataLine, LogFileName);
     }
 };
