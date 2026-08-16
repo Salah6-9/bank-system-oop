@@ -19,7 +19,8 @@ public:
         string UserName = _ReadExistingUserName(UserFileName);
         clsUser CurrentUser = clsUser::Find(UserName, UserFileName);
         _PrintUser(CurrentUser);
-
+        cout << "Delete User Info\n";
+        cout << "========================\n";
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
             if (CurrentUser.Delete(UserFileName))

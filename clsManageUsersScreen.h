@@ -8,6 +8,7 @@
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
 #include "clsAddNewUserScreen.h"
 #include "clsDeleteUserScreen.h"
+#include "clsUpdateUserScreen.h"
 class clsManageUsersScreen : protected clsScreen
 {
 private:
@@ -56,7 +57,7 @@ private:
 
         case enManageUsersOption::enUpdateUsers:
         {
-            _ShowUpdateUserScreen();
+            _ShowUpdateUserScreen(UserFileName);
             _GoBackToManageUsersMenu(UserFileName);
             break;
         }
@@ -101,10 +102,10 @@ private:
         clsDeleteUserScreen::ShowDeleteUserScreen(UserFileName);
     }
 
-    static void _ShowUpdateUserScreen()
+    static void _ShowUpdateUserScreen(string UserFileName)
     {
         system("clear");
-        cout << "Update User Comming Soon :)";
+        clsUpdateUserScreen::ShowUpdateUserScreen(UserFileName);
     }
 
     static void _ShowFindUserScreen()
