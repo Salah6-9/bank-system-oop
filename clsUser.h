@@ -22,6 +22,7 @@ private:
         UpdateMode,
         AddMode
     };
+
     enMode _Mode;
     string _UserName;
     string _Password;
@@ -136,6 +137,18 @@ private:
     }
 
 public:
+    enum enPermissions
+    {
+        eAll = -1,              // (11111111)
+        eClientListe = 1 << 0,  // 1   (00000001)
+        eAddNewClient = 1 << 1, // 2   (00000010),
+        eDeleteClient = 1 << 2, // 4   (00000100)
+        eUpdateClient = 1 << 3, // 8   (00001000)
+        eFindClient = 1 << 4,   // 16  (00010000)
+        eTransaction = 1 << 5,  // 32  (00010000)
+        eManageUsers = 1 << 6,  // 64  (00010000)
+    };
+
     clsUser(enMode Mode, string FirstName, string LastName, string Email,
             string Phone, string UserName, string Password, int Permission)
         : clsPerson(FirstName, LastName, Email, Phone)
@@ -206,7 +219,8 @@ public:
     {
         svFailedEmptyObject = 0,
         svSucceeded = 1,
-        svFailedUserExists = 2
+        svFailedUserExists = 2,
+        svCanceled = 3
     };
 
     enSaveResults Save(string UsersFileName)
@@ -257,7 +271,7 @@ public:
         }
         return (IsDelete);
     }
-    static clsUser GetAddNewUserObject(string UserName)
+    static clsUser GetNewUserObject(string UserName)
     {
         return clsUser(enMode::AddMode, "", "", "", "", UserName, "", 0);
     }
@@ -266,6 +280,4 @@ public:
     {
         return _LoadUsersDataFromFile(UsersFileName);
     }
-    
-
-};  
+};

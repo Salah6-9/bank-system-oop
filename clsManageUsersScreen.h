@@ -6,7 +6,7 @@
 #include "../../../MyLibrary/MyLib.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
-
+#include "clsAddNewUserScreen.h"
 class clsManageUsersScreen : protected clsScreen
 {
 private:
@@ -40,7 +40,7 @@ private:
         case enManageUsersOption::enAddNewUser:
         {
 
-            _ShowAddNewUsersScreen();
+            _ShowAddNewUsersScreen(UserFileName);
             _GoBackToManageUsersMenu(UserFileName);
             break;
         }
@@ -87,10 +87,11 @@ private:
         clsListUsersScreen::ShowUsersList(UserFileName);
     }
 
-    static void _ShowAddNewUsersScreen()
+    static void _ShowAddNewUsersScreen(string UserFileName)
     {
         system("clear");
-        cout << "Add New User Comming Soon :)";
+        clsAddNewUserScreen::ShowAddNewUserScreen(UserFileName);
+        
     }
 
     static void _ShowDeleteUserScreen()
