@@ -8,9 +8,12 @@ int main()
 {
     string ClientFileName = "Clients.txt";
     string UserFileName = "Users.txt";
-    while (true)
+    bool Continue = true;
+    while (Continue)
     {
-       clsLoginScreen::ShowLoginScreen(ClientFileName,UserFileName );
+        if(!clsLoginScreen::ShowLoginScreen(ClientFileName,UserFileName))
+            break;
+    
     }
     
     return 0;

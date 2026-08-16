@@ -10,32 +10,42 @@
 class clsLoginScreen : protected clsScreen
 {
 private:
-    static void _Login(string ClientFileName,string UserFileName){
-        
-        bool LoginFailed = false ;
-        string UserName , PassWord;
-        
+    static bool _Login(string ClientFileName, string UserFileName)
+    {
+
+        bool LoginFailed = false;
+        string UserName, PassWord;
+        short FaildLoginCount = 0;
         do
         {
-            if(LoginFailed)
-                cout << "\nInvalid Username/Password\n";
+            if (LoginFailed)
+            {
+                FaildLoginCount++;
 
+                cout << "\nInvlaid Username/Password!";
+                cout << "\nYou have " << (3 - FaildLoginCount)
+                     << " Trial(s) to login.\n\n";
+            }
+            if (FaildLoginCount == 3)
+            {
+                cout << "\nYour are Locked after 3 faild trails \n\n";
+                return false;
+            }
             UserName = clsInputValidate::ReadString("UserName : ");
             PassWord = clsInputValidate::ReadString("Password : ");
-            
-            CurrentUser = clsUser::Find(UserName,PassWord,UserFileName) ;
-            LoginFailed = CurrentUser.IsEmpty();           
-        
+
+            CurrentUser = clsUser::Find(UserName, PassWord, UserFileName);
+            LoginFailed = CurrentUser.IsEmpty();
+
         } while (LoginFailed);
-        clsMainScreen::ShowMainMenue(ClientFileName,UserFileName);
-        
+        clsMainScreen::ShowMainMenue(ClientFileName, UserFileName);
+        return true;
     }
 
 public:
-    static void ShowLoginScreen(string ClientFileName,string UserFileName)
+    static bool ShowLoginScreen(string ClientFileName, string UserFileName)
     {
-       _DrawScreenHeader("Login Screen");
-        _Login(ClientFileName,UserFileName);
-       
+        _DrawScreenHeader("Login Screen");
+        return _Login(ClientFileName, UserFileName);
     }
 };
