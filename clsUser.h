@@ -131,8 +131,7 @@ private:
         }
     }
 
-    
-    public:
+public:
     static clsUser GetEmptyUserObject()
     {
         return clsUser(enMode::EmptyMode, "", "", "", "", "", "", 0);
@@ -279,5 +278,13 @@ private:
     static vector<clsUser> GetUsersList(string UsersFileName)
     {
         return _LoadUsersDataFromFile(UsersFileName);
+    }
+
+    bool CheckAccessPermission(enPermissions PermissionsToCheck)
+    {
+        if (this->_Permissions == enPermissions::eAll)
+            return true;
+
+        return ((this->_Permissions & PermissionsToCheck) == PermissionsToCheck);
     }
 };

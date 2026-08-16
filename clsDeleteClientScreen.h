@@ -9,6 +9,11 @@ class clsDeleteClientScreen : protected clsClientScreen
 public:
     static void ShowDeleteClientScreen(string ClientFileName)
     {
+        if (!CheckAccessRights(clsUser::enPermissions::eDeleteClient))
+        {
+             return;
+        }
+
         _DrawScreenHeader("\t Delete Screen");
         string AccNbr = _ReadExistingAccountNumber(ClientFileName);
 

@@ -21,6 +21,11 @@ private:
 public:
     static void ShowClientsList(string ClientFileName)
     {
+       
+        if (!CheckAccessRights(clsUser::enPermissions::eClientListe))
+        {
+             return;// this will exit the function and it will not continue
+        }
         vector<clsBankClient> vClients = clsBankClient::GetClientsList(ClientFileName);
 
         string SubTitle = "\t    (" + to_string(vClients.size()) + ") Client(s).";

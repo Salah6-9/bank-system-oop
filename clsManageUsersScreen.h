@@ -119,6 +119,11 @@ public:
 static void ShowManageUsersMenuScreen(string UsersFileName)
 {
     system("clear");
+            if (!CheckAccessRights(clsUser::enPermissions::eManageUsers))
+        {
+             return;// this will exit the function and it will not continue
+        }
+
     _DrawScreenHeader("Manage Users Screen");
 
     cout << setw(37) << left << ""

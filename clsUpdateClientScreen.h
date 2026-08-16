@@ -10,6 +10,11 @@ class clsUpdateClientScreen : protected clsClientScreen
 public:
     static void ShowUpdateClientScreen(string ClientFileName)
     {
+        if (!CheckAccessRights(clsUser::enPermissions::eUpdateClient))
+        {
+             return;
+        }
+
         _DrawScreenHeader("Update Client Screen");
         string AccNbr=_ReadExistingAccountNumber(ClientFileName);
 
