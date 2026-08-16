@@ -23,13 +23,16 @@ public:
             {
 
                 cout << "The Client Deleted Successfully :-) ";
-                _PrintClient(CurrentClient);
             }
             else
             {
 
-                cout << "The Delete Operation are canceld ";
+                cout << "\nThe Delete Operation Failed!\n";
             }
+        }
+        else
+        {
+            cout << "\nThe Delete Operation Was Canceled.\n";
         }
     }
 };

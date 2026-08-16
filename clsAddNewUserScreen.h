@@ -9,48 +9,48 @@
 class clsAddNewUserScreen : protected clsUserScreen
 {
 private:
-    static bool ReadChoice(string msg = "")
+    static bool _ReadChoice(string msg = "")
     {
         cout << msg;
         char r;
         cin >> r;
         return (toupper(r) == 'Y');
     }
-    static void SetUserPermissions(clsUser &User)
+    static void _SetUserPermissions(clsUser &User)
     {
         User.SetPermission(0);
-        if (ReadChoice("\nDo u Want Give Full Acces? y/n?"))
+        if (_ReadChoice("\nDo u Want Give Full Acces? y/n?"))
         {
             User.SetPermission(clsUser::enPermissions::eAll);
         }
         else
         {
             cout << "Do you want  To Give Acces to: ";
-            if (ReadChoice("\nShow Client List ? y/n?"))
+            if (_ReadChoice("\nShow Client List ? y/n?"))
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eClientListe);
             }
-            if (ReadChoice("\n Add New Client  ? y/n?"))
+            if (_ReadChoice("\n Add New Client  ? y/n?"))
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eAddNewClient);
             }
-            if (ReadChoice("\nDelete Client ? y/n?"))
+            if (_ReadChoice("\nDelete Client ? y/n?"))
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eDeleteClient);
             }
-            if (ReadChoice("\nUpdate Client ? y/n?"))
+            if (_ReadChoice("\nUpdate Client ? y/n?"))
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eUpdateClient);
             }
-            if (ReadChoice("\nFind Client  ? y/n?"))
+            if (_ReadChoice("\nFind Client  ? y/n?"))
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eFindClient);
             }
-            if (ReadChoice("\n Transaction ? y/n?"))
+            if (_ReadChoice("\n Transaction ? y/n?"))
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eTransaction);
             }
-            if (ReadChoice("\nManage Users ? y/n?"))
+            if (_ReadChoice("\nManage Users ? y/n?"))
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eManageUsers);
             }
@@ -92,7 +92,7 @@ public:
         string UserName = _ReadNewUserName(UserFileName);
         clsUser User = clsUser::GetNewUserObject(UserName);
         _ReadUserInfo(User);
-        SetUserPermissions(User);
+        _SetUserPermissions(User);
         clsUser::enSaveResults SaveResult;
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {

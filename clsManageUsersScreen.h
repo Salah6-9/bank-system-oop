@@ -7,6 +7,7 @@
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
 #include "clsAddNewUserScreen.h"
+#include "clsDeleteUserScreen.h"
 class clsManageUsersScreen : protected clsScreen
 {
 private:
@@ -48,7 +49,7 @@ private:
         case enManageUsersOption::enDeleteUsers:
         {
 
-            _ShowDeleteUserScreen();
+            _ShowDeleteUserScreen(UserFileName);
             _GoBackToManageUsersMenu(UserFileName);
             break;
         }
@@ -94,10 +95,10 @@ private:
         
     }
 
-    static void _ShowDeleteUserScreen()
+    static void _ShowDeleteUserScreen(string UserFileName)
     {
         system("clear");
-        cout << "Delete User Comming Soon :)";
+        clsDeleteUserScreen::ShowDeleteUserScreen(UserFileName);
     }
 
     static void _ShowUpdateUserScreen()
