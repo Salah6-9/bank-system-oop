@@ -9,6 +9,7 @@
 #include "clsAddNewUserScreen.h"
 #include "clsDeleteUserScreen.h"
 #include "clsUpdateUserScreen.h"
+#include "clsFindUserScreen.h"
 class clsManageUsersScreen : protected clsScreen
 {
 private:
@@ -65,7 +66,7 @@ private:
         case enManageUsersOption::enFindUsers:
         {
 
-            _ShowFindUserScreen();
+            _ShowFindUserScreen(UserFileName);
             _GoBackToManageUsersMenu(UserFileName);
             break;
         }
@@ -108,10 +109,10 @@ private:
         clsUpdateUserScreen::ShowUpdateUserScreen(UserFileName);
     }
 
-    static void _ShowFindUserScreen()
+    static void _ShowFindUserScreen(string UserFileName)
     {
         system("clear");
-        cout << "Find User Comming Soon :)";
+        clsFindUserScreen::ShowFindUserScreen(UserFileName);
     }
 
 public:
