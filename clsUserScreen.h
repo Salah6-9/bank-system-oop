@@ -66,6 +66,10 @@ protected:
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eManageUsers);
             }
+            if (_ReadChoice("\n Login and Register ? y/n?"))
+            {
+                User.SetPermission(User.GetPermission() | clsUser::enPermissions::eLoginRegister);
+            }
         }
     }
 

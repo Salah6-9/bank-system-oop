@@ -17,7 +17,6 @@
 class clsUser : public clsPerson
 {
 private:
-
     enum enMode
     {
         EmptyMode = 0,
@@ -125,10 +124,10 @@ private:
 
     void _AddNew()
     {
-        _AddDataLineToFile(_ConvertUserObjectToLine(*this),BankSystemConfig::UserFileName);
+        _AddDataLineToFile(_ConvertUserObjectToLine(*this), BankSystemConfig::UserFileName);
     }
 
-    static void _AddDataLineToFile(string stDataLine,string FileName) //User For Any File Type
+    static void _AddDataLineToFile(string stDataLine, string FileName) // User For Any File Type
     {
         fstream MyFile;
         MyFile.open(FileName, ios::out | ios::app);
@@ -155,6 +154,7 @@ public:
         eFindClient = 1 << 4,   // 16  (00010000)
         eTransaction = 1 << 5,  // 32  (00010000)
         eManageUsers = 1 << 6,  // 64  (00010000)
+        eLoginRegister = 1 << 7, // 128 (00010000)
     };
 
     clsUser(enMode Mode, string FirstName, string LastName, string Email,
@@ -296,10 +296,53 @@ public:
 
         return ((this->_Permissions & PermissionsToCheck) == PermissionsToCheck);
     }
+    struct stLoginRegisterRecord
+    {
+        string DateTime;
+        string Username;
+        string PermissionLevel;
+    };
+    static stLoginRegisterRecord _ConvertLogLinetoRecord(const string &line, const string &delm = "#//#")
+    {
+        vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
+        if (splitedValue.size() < 3)
+        {
+            cout <<"The Line is Wrong";
+        }
+        stLoginRegisterRecord LoginRegister;
+        LoginRegister.DateTime = splitedValue[0];
+        LoginRegister.Username = splitedValue[1];
+        LoginRegister.PermissionLevel = splitedValue[2];
+        return LoginRegister;
+    }
 
+    static vector<stLoginRegisterRecord> GetLoginRegisterRecord()
+    {
+
+        vector<stLoginRegisterRecord> vLoginRegisterRecord;
+        fstream MyFile;
+        MyFile.open(BankSystemConfig::LoginLogFileName, ios::in);
+        if (MyFile.is_open())
+        {
+            string Line;
+            stLoginRegisterRecord LoginRegister;
+            while (getline(MyFile, Line))
+            {
+                if (MyString::TrimSpaces(Line).empty())
+                    continue;
+                LoginRegister =_ConvertLogLinetoRecord(Line);
+                vLoginRegisterRecord.push_back(LoginRegister);
+            }
+            MyFile.close();
+        }
+
+        return vLoginRegisterRecord;
+    }
+    
     void RegisterLogin()
     {
         string DataLine = _PrepareLoginLogLine();
         _AddDataLineToFile(DataLine, BankSystemConfig::LoginLogFileName);
     }
+
 };

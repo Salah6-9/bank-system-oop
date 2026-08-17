@@ -11,6 +11,7 @@
 #include "clsFindClientScreen.h"
 #include "clsTransactions.h"
 #include "clsManageUsersScreen.h"
+#include "clsShowLoginRegisterScreen.h"
 #include "Global.h"
 
 
@@ -26,12 +27,13 @@ private:
         FindClient,
         TransactionOptions,
         ManageUsers,
+        LoginRegister,
         Logout
     };
     static short _GetMenuChoice()
     {
         // static_cast<enMenuOptions>
-        short choice = clsInputValidate::Read_num_in_range(1, 8, "Enter your choice (1-8): ");
+        short choice = clsInputValidate::Read_num_in_range(1, 9, "Enter your choice (1-9): ");
         return (choice);
     }
     static void _GoToMainMenue()
@@ -92,6 +94,13 @@ private:
             _GoToMainMenue();
             break;
         }
+
+        case enMenuOptions::LoginRegister:
+        {
+            _LoginRegisterScreen();
+            _GoToMainMenue();
+            break;
+        }   
         case enMenuOptions::Logout:
             _Logout();
             break;
@@ -138,6 +147,11 @@ private:
         system("clear");
         clsManageUsersScreen::ShowManageUsersMenuScreen();
     }
+    static void _LoginRegisterScreen()
+    {
+        system("clear");
+        clsShowLoginRegisterScreen::ShowLoginRegisterScreen();
+    }
     static void _Logout()
     {
         system("clear");
@@ -164,7 +178,8 @@ public:
         cout << setw(37) << left << "" << clsUtil::BLUE << "\t[5] " << clsUtil::RESET << "Find Client.\n";
         cout << setw(37) << left << "" << clsUtil::MAGENTA << "\t[6] " << clsUtil::RESET << "Transactions.\n";
         cout << setw(37) << left << "" << clsUtil::MAGENTA << "\t[7] " << clsUtil::RESET << "Manage Users.\n";
-        cout << setw(37) << left << "" << clsUtil::RED << "\t[8] " << clsUtil::RESET << "Logout.\n";
+        cout << setw(37) << left << "" << clsUtil::GREEN << "\t[8] " << clsUtil::RESET << "Login Register.\n";
+        cout << setw(37) << left << "" << clsUtil::RED << "\t[9] " << clsUtil::RESET << "Logout.\n";
         cout << setw(37) << left << "" << clsUtil::YELLOW << "===========================================\n"
              << clsUtil::RESET;
 
