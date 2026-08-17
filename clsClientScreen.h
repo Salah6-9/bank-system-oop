@@ -20,12 +20,21 @@ protected:
         cout << "\nBalance     : " << Client.GetAccountBalance();
         cout << "\n___________________\n";
     }
+        static void _PrintClientShortCard(const clsBankClient& Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFull Name   : " << Client.GetFullName();
+        cout << "\nAcc. Number : " << Client.GetAccountNumber();
+        cout << "\nBalance     : " << Client.GetAccountBalance();
+        cout << "\n___________________\n";
+    }
 
-    static string _ReadExistingAccountNumber()
+    static string _ReadExistingAccountNumber(string msg="\nEnter The Account Number? ")
     {
         string AccNbr;
         do {
-            AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
+            AccNbr = clsInputValidate::ReadString(msg);
             if (!clsBankClient::IsClientExist(AccNbr ))
                 cout << "\nThere is no client with this Account Number!\n";
         } while (!clsBankClient::IsClientExist(AccNbr));

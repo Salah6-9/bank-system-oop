@@ -20,6 +20,7 @@ protected:
         cout << "\nPermission  : " << User.GetPermission();
         cout << "\n___________________\n";
     }
+
     static bool _ReadChoice(string msg = "")
     {
         cout << msg;

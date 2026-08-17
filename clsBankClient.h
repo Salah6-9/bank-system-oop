@@ -90,7 +90,7 @@ private:
         }
     }
 
-    void _Update( )
+    void _Update()
     {
         vector<clsBankClient> _vClient = _LoadClientsDataFromFile();
 
@@ -512,4 +512,18 @@ public:
             return false;
         }
     }
+
+    bool Transfer(clsBankClient &ClientTo, double Amount)
+    {
+        if (Amount > GetAccountBalance())
+        {
+            return false;
+        }
+
+        Withdraw(Amount);
+        ClientTo.Deposit(Amount);
+
+        return true;
+    }
+
 };

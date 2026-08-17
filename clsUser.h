@@ -146,14 +146,14 @@ public:
     }
     enum enPermissions
     {
-        eAll = -1,              // (11111111)
-        eClientListe = 1 << 0,  // 1   (00000001)
-        eAddNewClient = 1 << 1, // 2   (00000010),
-        eDeleteClient = 1 << 2, // 4   (00000100)
-        eUpdateClient = 1 << 3, // 8   (00001000)
-        eFindClient = 1 << 4,   // 16  (00010000)
-        eTransaction = 1 << 5,  // 32  (00010000)
-        eManageUsers = 1 << 6,  // 64  (00010000)
+        eAll = -1,               // (11111111)
+        eClientListe = 1 << 0,   // 1   (00000001)
+        eAddNewClient = 1 << 1,  // 2   (00000010),
+        eDeleteClient = 1 << 2,  // 4   (00000100)
+        eUpdateClient = 1 << 3,  // 8   (00001000)
+        eFindClient = 1 << 4,    // 16  (00010000)
+        eTransaction = 1 << 5,   // 32  (00010000)
+        eManageUsers = 1 << 6,   // 64  (00010000)
         eLoginRegister = 1 << 7, // 128 (00010000)
     };
 
@@ -307,7 +307,7 @@ public:
         vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
         if (splitedValue.size() < 3)
         {
-            cout <<"The Line is Wrong";
+            cout << "The Line is Wrong";
         }
         stLoginRegisterRecord LoginRegister;
         LoginRegister.DateTime = splitedValue[0];
@@ -330,7 +330,7 @@ public:
             {
                 if (MyString::TrimSpaces(Line).empty())
                     continue;
-                LoginRegister =_ConvertLogLinetoRecord(Line);
+                LoginRegister = _ConvertLogLinetoRecord(Line);
                 vLoginRegisterRecord.push_back(LoginRegister);
             }
             MyFile.close();
@@ -338,7 +338,7 @@ public:
 
         return vLoginRegisterRecord;
     }
-    
+
     void RegisterLogin()
     {
         string DataLine = _PrepareLoginLogLine();

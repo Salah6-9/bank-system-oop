@@ -9,11 +9,10 @@
 #include "clsDeleteClientScreen.h"
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
-#include "clsDepositScreen.h"    
-#include "clsWithdrawScreen.h"    
+#include "clsDepositScreen.h"
+#include "clsWithdrawScreen.h"
 #include "clsTotalBalancesScreen.h"
-
-
+#include "clsTransferScreen.h"
 class clsTransactions : protected clsScreen
 {
 private:
@@ -22,12 +21,13 @@ private:
         Deposit = 1,
         Withdraw,
         TotalBalances,
+        Transfer,
         BackToMainMenu
     };
 
     static enTransactionOptions _GetTransactionChoice()
     {
-        int choice = MyLib::Read_num_in_range("Enter your choice (1-4): ", 1, 4);
+        int choice = MyLib::Read_num_in_range("Enter your choice (1-5): ", 1, 5);
         return static_cast<enTransactionOptions>(choice);
     }
 
@@ -55,6 +55,13 @@ private:
         {
 
             _ShowTotalBalance();
+            _GoBackToTransactionMenu();
+        }
+        break;
+        
+        case enTransactionOptions::Transfer:
+        {
+            _ShowTransferScreen();
             _GoBackToTransactionMenu();
         }
         break;
@@ -87,13 +94,17 @@ private:
         clsTotalBalancesScreen::ShowTotalBalance();
     }
 
+    static void _ShowTransferScreen()
+    {
+        clsTransferScreen::ShowTransferScreen();
+    }
 public:
-    static void ShowTransactionsMenuScreen( )
+    static void ShowTransactionsMenuScreen()
     {
         system("clear");
         if (!CheckAccessRights(clsUser::enPermissions::eTransaction))
         {
-             return;// this will exit the function and it will not continue
+            return; // this will exit the function and it will not continue
         }
 
         _DrawScreenHeader("Transactions Screen");
@@ -124,6 +135,10 @@ public:
 
         cout << setw(37) << left << ""
              << clsUtil::BLUE << "\t[4] " << clsUtil::RESET
+             << "Transfer.\n";
+
+        cout << setw(37) << left << ""
+             << clsUtil::BLUE << "\t[5] " << clsUtil::RESET
              << "Back to Main Menu.\n";
 
         cout << setw(37) << left << ""
