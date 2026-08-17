@@ -4,7 +4,7 @@
 #include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
-#include "../../../MyLibrary/modules/MyFile.h"#include
+#include "../../../MyLibrary/modules/MyFile.h"
 
 #include "clsPerson.h"
 #include "../../../MyLibrary/MyLib.h"
@@ -529,7 +529,57 @@ public:
 
         return true;
     }
+    struct stTransferLogRecord
+    {
+        string DateTime;
+        string FromAccountNumber;
+        string ToAccountNumber;
+        double Amount;
+        double FromAccountBalance;
+        double ToAccountBalance;
+        string UserName;
+    };
 
+    static stTransferLogRecord _ConvertTransferLogLinetoRecord(const string &line, const string &delm = "#//#")
+    {
+        vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
+        if (splitedValue.size() < 7)
+        {
+            cout << "The Line is Wrong";
+        }
+        stTransferLogRecord TransferLog;
+        TransferLog.DateTime = splitedValue[0];
+        TransferLog.FromAccountNumber = splitedValue[1];
+        TransferLog.ToAccountNumber = splitedValue[2];
+        TransferLog.Amount = stod(splitedValue[3]);
+        TransferLog.FromAccountBalance = stod(splitedValue[4]);
+        TransferLog.ToAccountBalance = stod(splitedValue[5]);
+        TransferLog.UserName = splitedValue[6];
+        return TransferLog;
+    }
+
+    static vector<stTransferLogRecord> GetTransferLogRecord()
+    {
+
+        vector<stTransferLogRecord> vTransferLogRecord;
+        fstream MyFile;
+        MyFile.open(BankSystemConfig::TransferLogFileName, ios::in);
+        if (MyFile.is_open())
+        {
+            string Line;
+            stTransferLogRecord TransferLog;
+            while (getline(MyFile, Line))
+            {
+                if (MyString::TrimSpaces(Line).empty())
+                    continue;
+                TransferLog = _ConvertTransferLogLinetoRecord(Line);
+                vTransferLogRecord.push_back(TransferLog);
+            }
+            MyFile.close();
+        }
+
+        return vTransferLogRecord;
+    }
 
     string _PrepareTransferLogLine(const clsBankClient &ClientTo, double Amount,const string& delm = "#//#") const
     {

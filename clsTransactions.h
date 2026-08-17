@@ -13,6 +13,7 @@
 #include "clsWithdrawScreen.h"
 #include "clsTotalBalancesScreen.h"
 #include "clsTransferScreen.h"
+#include "clsShowTransfersLogScreen.h"
 class clsTransactions : protected clsScreen
 {
 private:
@@ -22,12 +23,13 @@ private:
         Withdraw,
         TotalBalances,
         Transfer,
+        TransfersLog,
         BackToMainMenu
     };
 
     static enTransactionOptions _GetTransactionChoice()
     {
-        int choice = MyLib::Read_num_in_range("Enter your choice (1-5): ", 1, 5);
+        int choice = MyLib::Read_num_in_range("Enter your choice (1-6): ", 1, 6);
         return static_cast<enTransactionOptions>(choice);
     }
 
@@ -66,6 +68,13 @@ private:
         }
         break;
 
+        case enTransactionOptions::TransfersLog:
+        {
+            _ShowTransfersLogScreen();
+            _GoBackToTransactionMenu();
+        }
+        break;
+
         case enTransactionOptions::BackToMainMenu:
         {
             return;
@@ -97,6 +106,10 @@ private:
     static void _ShowTransferScreen()
     {
         clsTransferScreen::ShowTransferScreen();
+    }
+    static void _ShowTransfersLogScreen()
+    {
+        clsShowTransfersLogScreen::ShowTransfersLogScreen();
     }
 public:
     static void ShowTransactionsMenuScreen()
@@ -139,6 +152,10 @@ public:
 
         cout << setw(37) << left << ""
              << clsUtil::BLUE << "\t[5] " << clsUtil::RESET
+             << "Transfers Log.\n";
+
+        cout << setw(37) << left << ""
+             << clsUtil::BLUE << "\t[6] " << clsUtil::RESET
              << "Back to Main Menu.\n";
 
         cout << setw(37) << left << ""
