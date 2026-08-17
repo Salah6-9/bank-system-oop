@@ -13,17 +13,17 @@ class clsDeleteUserScreen : protected clsUserScreen
 {
 
 public:
-    static void ShowDeleteUserScreen(string UserFileName)
+    static void ShowDeleteUserScreen()
     {
         _DrawScreenHeader("Delete User Screen");
-        string UserName = _ReadExistingUserName(UserFileName);
-        clsUser CurrentUser = clsUser::Find(UserName, UserFileName);
+        string UserName = _ReadExistingUserName();
+        clsUser CurrentUser = clsUser::Find(UserName);
         _PrintUser(CurrentUser);
         cout << "Delete User Info\n";
         cout << "========================\n";
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            if (CurrentUser.Delete(UserFileName))
+            if (CurrentUser.Delete())
             {
 
                 cout << "The User Deleted Successfully :-) ";

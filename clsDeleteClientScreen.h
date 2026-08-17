@@ -7,7 +7,7 @@
 class clsDeleteClientScreen : protected clsClientScreen
 {
 public:
-    static void ShowDeleteClientScreen(string ClientFileName)
+    static void ShowDeleteClientScreen()
     {
         if (!CheckAccessRights(clsUser::enPermissions::eDeleteClient))
         {
@@ -15,16 +15,16 @@ public:
         }
 
         _DrawScreenHeader("\t Delete Screen");
-        string AccNbr = _ReadExistingAccountNumber(ClientFileName);
+        string AccNbr = _ReadExistingAccountNumber();
 
-        clsBankClient CurrentClient = clsBankClient::Find(AccNbr, ClientFileName);
+        clsBankClient CurrentClient = clsBankClient::Find(AccNbr);
         _PrintClient(CurrentClient);
         cout << "Delete Client \n";
         cout << "========================\n";
 
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            if (CurrentClient.Delete(ClientFileName))
+            if (CurrentClient.Delete())
             {
 
                 cout << "The Client Deleted Successfully :-) ";

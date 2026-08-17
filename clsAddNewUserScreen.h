@@ -10,17 +10,17 @@ class clsAddNewUserScreen : protected clsUserScreen
 {
 
 public:
-    static void ShowAddNewUserScreen(string UserFileName)
+    static void ShowAddNewUserScreen()
     {
         _DrawScreenHeader("Add New User Screen");
-        string UserName = _ReadNewUserName(UserFileName);
+        string UserName = _ReadNewUserName();
         clsUser User = clsUser::GetNewUserObject(UserName);
         _ReadUserInfo(User);
         _SetUserPermissions(User);
         clsUser::enSaveResults SaveResult;
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            SaveResult = User.Save(UserFileName);
+            SaveResult = User.Save();
         }
         else
         {

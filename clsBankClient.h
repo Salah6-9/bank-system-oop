@@ -13,7 +13,7 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
-
+#include "BankSystemConfig.h"
 class clsBankClient : public clsPerson
 {
 private:
@@ -57,11 +57,11 @@ private:
         return line;
     }
 
-    static void _SaveClientsDataToFile(vector<clsBankClient> &vClients, string ClientFileName)
+    static void _SaveClientsDataToFile(vector<clsBankClient> &vClients)
     {
 
         fstream MyFile;
-        MyFile.open(ClientFileName, ios::out); // Overwrite Mode
+        MyFile.open(BankSystemConfig::ClientFileName, ios::out); // Overwrite Mode
         if (MyFile.is_open())
         {
             string DataLine;
@@ -78,10 +78,10 @@ private:
         }
     }
 
-    void _AddDataLineToFile(string stDataLine, string ClientFileName)
+    void _AddDataLineToFile(string stDataLine)
     {
         fstream MyFile;
-        MyFile.open(ClientFileName, ios::out | ios::app);
+        MyFile.open(BankSystemConfig::ClientFileName, ios::out | ios::app);
 
         if (MyFile.is_open())
         {
@@ -90,9 +90,9 @@ private:
         }
     }
 
-    void _Update(string ClientFileName)
+    void _Update( )
     {
-        vector<clsBankClient> _vClient = _LoadClientsDataFromFile(ClientFileName);
+        vector<clsBankClient> _vClient = _LoadClientsDataFromFile();
 
         for (clsBankClient &c : _vClient)
         {
@@ -102,15 +102,15 @@ private:
                 break;
             }
         }
-        _SaveClientsDataToFile(_vClient, ClientFileName);
+        _SaveClientsDataToFile(_vClient);
     }
 
-    static vector<clsBankClient> _LoadClientsDataFromFile(string ClientFileName)
+    static vector<clsBankClient> _LoadClientsDataFromFile()
     {
 
         vector<clsBankClient> vClients;
         fstream MyFile;
-        MyFile.open(ClientFileName, ios::in);
+        MyFile.open(BankSystemConfig::ClientFileName, ios::in);
         if (MyFile.is_open())
         {
             string Line;
@@ -138,9 +138,9 @@ private:
 
     //========================= Add New =========================
 
-    void _AddNew(string ClientFileName)
+    void _AddNew()
     {
-        _AddDataLineToFile(_ConvertClientObjectToLine(*this), ClientFileName);
+        _AddDataLineToFile(_ConvertClientObjectToLine(*this));
     }
 
     //============================ListClient ==============================================
@@ -196,10 +196,10 @@ public:
         cout << "\n___________________\n";
     }
 
-    static clsBankClient Find(string accountNbr, string ClinetFileName)
+    static clsBankClient Find(string accountNbr)
     {
         fstream MyFile;
-        MyFile.open(ClinetFileName, ios::in);
+        MyFile.open(BankSystemConfig::ClientFileName, ios::in);
         if (MyFile.is_open())
         {
             string Line;
@@ -216,10 +216,10 @@ public:
         }
         return _GetEmptyClientObject();
     }
-    static clsBankClient Find(string accountNbr, string Pin, string ClinetFileName)
+    static clsBankClient Find(string accountNbr, string Pin)
     {
         fstream MyFile;
-        MyFile.open(ClinetFileName, ios::in);
+        MyFile.open(BankSystemConfig::ClientFileName, ios::in);
         if (MyFile.is_open())
         {
             string Line;
@@ -237,9 +237,9 @@ public:
         return _GetEmptyClientObject();
     }
 
-    static bool IsClientExist(string AccNbr, string ClientFileName)
+    static bool IsClientExist(string AccNbr)
     {
-        clsBankClient C = Find(AccNbr, ClientFileName);
+        clsBankClient C = Find(AccNbr);
         return (!C.IsEmpty());
     }
     //========================= Update =========================
@@ -250,24 +250,24 @@ public:
         svSucceeded = 2,
         svCanceled = 3
     };
-    enSaveResults Save(string ClientFileName)
+    enSaveResults Save()
     {
         switch (_Mode)
         {
         case enMode::EmptyMode:
             return enSaveResults::svFaildEmbtyObject;
         case enMode::UpdateMode:
-            _Update(ClientFileName);
+            _Update();
             return enSaveResults::svSucceeded;
         case enMode::AddNewMode:
-            if (IsClientExist(_AccountNumber, ClientFileName))
+            if (IsClientExist(_AccountNumber))
             {
 
                 return enSaveResults::svFaildAccountNumberExists;
             }
             else
             {
-                _AddNew(ClientFileName);
+                _AddNew();
                 _Mode = enMode::UpdateMode;
                 return enSaveResults::svSucceeded;
             }
@@ -292,7 +292,7 @@ public:
         object.SetAccountBalance(clsInputValidate::ReadPositiveDbleNumber("Please Enter the New Balance: "));
     }
 
-    void UpdateClient()
+    void UpdateThisClient()
     {
 
         clsBankClient Client = *this;
@@ -302,25 +302,25 @@ public:
 
         ReadClientInfo(Client);
         *this = Client;
-        Save("Clients.txt");
+        Save();
     }
-    static void UpdateClient(string ClientFileName)
+    static void UpdateClient()
     {
         string AccNbr;
         do
         {
 
             AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
-        } while (!IsClientExist(AccNbr, ClientFileName));
+        } while (!IsClientExist(AccNbr));
 
-        clsBankClient Client = Find(AccNbr, ClientFileName);
+        clsBankClient Client = Find(AccNbr);
         Client.Print();
         cout << "Update Client Info\n";
         cout << "========================\n";
 
         ReadClientInfo(Client);
 
-        Client.Save(ClientFileName);
+        Client.Save();
     }
 
     //========================= Add New =========================
@@ -329,14 +329,14 @@ public:
         return clsBankClient(enMode::AddNewMode, "", "", "", "", AccountNumber, "", 0);
     }
 
-    static clsBankClient AddNewClient(string ClientFileName)
+    static clsBankClient AddNewClient()
     {
         string AccNbr;
         bool ClientExist;
         do
         {
             AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
-            ClientExist = IsClientExist(AccNbr, ClientFileName);
+            ClientExist = IsClientExist(AccNbr);
             if (ClientExist)
                 cout << "\nAccount Number Is Already Userd, Choose another one: ";
         } while (ClientExist);
@@ -347,16 +347,16 @@ public:
         clsBankClient NewClient = GetAddNewClientObject(AccNbr);
 
         ReadClientInfo(NewClient);
-        NewClient.Save(ClientFileName);
+        NewClient.Save();
         return NewClient;
     }
     //========================= Delete Client =========================
 
-    bool Delete(string ClientFileName)
+    bool Delete()
     {
 
         bool IsDelete = false;
-        vector<clsBankClient> _vClients = _LoadClientsDataFromFile(ClientFileName);
+        vector<clsBankClient> _vClients = _LoadClientsDataFromFile();
         for (clsBankClient &c : _vClients)
         {
             if (c._AccountNumber == GetAccountNumber())
@@ -368,19 +368,19 @@ public:
         }
         if (IsDelete)
         {
-            _SaveClientsDataToFile(_vClients, ClientFileName);
+            _SaveClientsDataToFile(_vClients);
             *this = _GetEmptyClientObject();
         }
         return (IsDelete);
     }
-    void DeleteClient()
+    void DeleteThisClient()
     {
 
         clsBankClient Client = *this;
         Client.Print();
         cout << "Delete Client \n";
         cout << "========================\n";
-        clsBankClient CurrentClient = Find(Client._AccountNumber, "Clients.txt");
+        clsBankClient CurrentClient = Find(Client._AccountNumber);
         if (CurrentClient.IsEmpty())
         {
             cout << "\nThe Client Does Not Exist in File";
@@ -390,7 +390,7 @@ public:
 
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            if (CurrentClient.Delete("Clients.txt"))
+            if (CurrentClient.Delete())
             {
 
                 cout << "The client are deleted ";
@@ -403,16 +403,16 @@ public:
         }
     }
 
-    static void DeleteClient(string ClientFileName)
+    static void DeleteClient()
     {
         string AccNbr = "";
         do
         {
 
             AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
-        } while (!IsClientExist(AccNbr, ClientFileName));
+        } while (!IsClientExist(AccNbr));
 
-        clsBankClient CurrentClient = Find(AccNbr, ClientFileName);
+        clsBankClient CurrentClient = Find(AccNbr);
         CurrentClient.Print();
         cout << "Delete Client \n";
         cout << "========================\n";
@@ -420,7 +420,7 @@ public:
         CurrentClient.Print();
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            if (CurrentClient.Delete(ClientFileName))
+            if (CurrentClient.Delete())
             {
 
                 cout << "The client are deleted ";
@@ -434,15 +434,15 @@ public:
         }
     }
     //============================ListClient ==============================================
-    static vector<clsBankClient> GetClientsList(string ClientFileName)
+    static vector<clsBankClient> GetClientsList()
     {
-        return _LoadClientsDataFromFile(ClientFileName);
+        return _LoadClientsDataFromFile();
     }
 
-    static void ShowClientsList(string ClientFileName)
+    static void ShowClientsList()
     {
 
-        vector<clsBankClient> vClients = clsBankClient::GetClientsList(ClientFileName);
+        vector<clsBankClient> vClients = clsBankClient::GetClientsList();
 
         // cout << "\n\t\t\t\t\tClient List" << clsUtil::RED << " (" << clsUtil::YELLOW << vClients.size() << clsUtil::RED << ") "
         //  << clsUtil::RESET << "Client(s).";
@@ -477,14 +477,14 @@ public:
              << endl;
         cout << clsUtil::YELLOW << "\n_______________________________________________________";
         cout << "_________________________________________\n";
-        double TotalBalances = GetTotalBalances(ClientFileName);
+        double TotalBalances = GetTotalBalances();
         cout << "\t\t\t\t Total Balances =" << TotalBalances << endl;
         cout << "\t\t\t\t  (" << clsUtil::NumberToText(TotalBalances) << ") " << endl;
     }
 
-    static double GetTotalBalances(string ClientFileName)
+    static double GetTotalBalances()
     {
-        vector<clsBankClient> vClients = GetClientsList(ClientFileName);
+        vector<clsBankClient> vClients = GetClientsList();
         double TotalBalance = 0;
         for (clsBankClient &Client : vClients)
         {
@@ -493,18 +493,18 @@ public:
         return TotalBalance;
     }
 
-    void Deposit(double Amount, string ClientFileName)
+    void Deposit(double Amount)
     {
         _AccountBalance += Amount;
-        Save(ClientFileName);
+        Save();
     }
-    bool Withdraw(double Amount, string ClientFileName)
+    bool Withdraw(double Amount)
     {
         if (Amount <= _AccountBalance)
         {
 
             _AccountBalance -= Amount;
-            Save(ClientFileName);
+            Save();
             return true;
         }
         else

@@ -10,6 +10,7 @@
 #include "clsDeleteUserScreen.h"
 #include "clsUpdateUserScreen.h"
 #include "clsFindUserScreen.h"
+#include "Global.h"
 class clsManageUsersScreen : protected clsScreen
 {
 private:
@@ -28,46 +29,46 @@ private:
         return choice;
     }
     
-    static void _RunManageUsersChoice(enManageUsersOption choise,string UserFileName)
+    static void _RunManageUsersChoice(enManageUsersOption choise)
     {
         system("clear");
         switch (choise)
         {
         case enManageUsersOption::enListUsers:
         {
-            _ShowUsersDetails(UserFileName);
-            _GoBackToManageUsersMenu(UserFileName);
+            _ShowUsersDetails();
+            _GoBackToManageUsersMenu();
             break;
         }
 
         case enManageUsersOption::enAddNewUser:
         {
 
-            _ShowAddNewUsersScreen(UserFileName);
-            _GoBackToManageUsersMenu(UserFileName);
+            _ShowAddNewUsersScreen();
+            _GoBackToManageUsersMenu();
             break;
         }
 
         case enManageUsersOption::enDeleteUsers:
         {
 
-            _ShowDeleteUserScreen(UserFileName);
-            _GoBackToManageUsersMenu(UserFileName);
+            _ShowDeleteUserScreen();
+            _GoBackToManageUsersMenu();
             break;
         }
 
         case enManageUsersOption::enUpdateUsers:
         {
-            _ShowUpdateUserScreen(UserFileName);
-            _GoBackToManageUsersMenu(UserFileName);
+            _ShowUpdateUserScreen();
+            _GoBackToManageUsersMenu();
             break;
         }
 
         case enManageUsersOption::enFindUsers:
         {
 
-            _ShowFindUserScreen(UserFileName);
-            _GoBackToManageUsersMenu(UserFileName);
+            _ShowFindUserScreen();
+            _GoBackToManageUsersMenu();
             break;
         }
 
@@ -78,45 +79,45 @@ private:
         }
     }
 
-    static void _GoBackToManageUsersMenu(string UserFileName)
+    static void _GoBackToManageUsersMenu()
     {
         MyLib::PauseAndClearScreen();
-        ShowManageUsersMenuScreen(UserFileName);
+        ShowManageUsersMenuScreen();
     }
     
-    static void _ShowUsersDetails(string UserFileName)
+    static void _ShowUsersDetails()
     {
         system("clear");
-        clsListUsersScreen::ShowUsersList(UserFileName);
+        clsListUsersScreen::ShowUsersList();
     }
 
-    static void _ShowAddNewUsersScreen(string UserFileName)
+    static void _ShowAddNewUsersScreen()
     {
         system("clear");
-        clsAddNewUserScreen::ShowAddNewUserScreen(UserFileName);
+        clsAddNewUserScreen::ShowAddNewUserScreen();
         
     }
 
-    static void _ShowDeleteUserScreen(string UserFileName)
+    static void _ShowDeleteUserScreen()
     {
         system("clear");
-        clsDeleteUserScreen::ShowDeleteUserScreen(UserFileName);
+        clsDeleteUserScreen::ShowDeleteUserScreen();
     }
 
-    static void _ShowUpdateUserScreen(string UserFileName)
+    static void _ShowUpdateUserScreen()
     {
         system("clear");
-        clsUpdateUserScreen::ShowUpdateUserScreen(UserFileName);
+        clsUpdateUserScreen::ShowUpdateUserScreen();
     }
 
-    static void _ShowFindUserScreen(string UserFileName)
+    static void _ShowFindUserScreen()
     {
         system("clear");
-        clsFindUserScreen::ShowFindUserScreen(UserFileName);
+        clsFindUserScreen::ShowFindUserScreen();
     }
 
 public:
-static void ShowManageUsersMenuScreen(string UsersFileName)
+static void ShowManageUsersMenuScreen()
 {
     system("clear");
             if (!CheckAccessRights(clsUser::enPermissions::eManageUsers))
@@ -167,7 +168,7 @@ static void ShowManageUsersMenuScreen(string UsersFileName)
          << clsUtil::RESET;
 
     _RunManageUsersChoice(
-        static_cast<enManageUsersOption>(_GetManageUsersOption()),UsersFileName);
+        static_cast<enManageUsersOption>(_GetManageUsersOption()));
 
 }
 };

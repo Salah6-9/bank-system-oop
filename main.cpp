@@ -6,12 +6,11 @@ using namespace std;
 int main()
 
 {
-    string ClientFileName = "Clients.txt";
-    string UserFileName = "Users.txt";
+    // File names are defined in BankSystemConfig.h
     bool Continue = true;
     while (Continue)
     {
-        if(!clsLoginScreen::ShowLoginScreen(ClientFileName,UserFileName))
+        if(!clsLoginScreen::ShowLoginScreen())
             break;
     
     }

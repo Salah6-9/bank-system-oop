@@ -8,7 +8,7 @@
 class clsUpdateClientScreen : protected clsClientScreen
 {
 public:
-    static void ShowUpdateClientScreen(string ClientFileName)
+    static void ShowUpdateClientScreen()
     {
         if (!CheckAccessRights(clsUser::enPermissions::eUpdateClient))
         {
@@ -16,9 +16,9 @@ public:
         }
 
         _DrawScreenHeader("Update Client Screen");
-        string AccNbr=_ReadExistingAccountNumber(ClientFileName);
+        string AccNbr=_ReadExistingAccountNumber();
 
-        clsBankClient Client = clsBankClient::Find(AccNbr, ClientFileName);
+        clsBankClient Client = clsBankClient::Find(AccNbr);
         
         _PrintClient(Client);
         cout << "Update Client Info\n";
@@ -26,7 +26,7 @@ public:
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
             _ReadClientInfo(Client);
-            Client.Save(ClientFileName);
+            Client.Save();
 
 
         }else{

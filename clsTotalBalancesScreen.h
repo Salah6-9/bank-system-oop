@@ -11,9 +11,9 @@ class clsTotalBalancesScreen : protected clsClientScreen
 {
 
 public:
-    static void ShowTotalBalance(string FileName)
+    static void ShowTotalBalance()
 {
-    vector<clsBankClient> vClients = clsBankClient::GetClientsList(FileName);
+    vector<clsBankClient> vClients = clsBankClient::GetClientsList();
     int size = vClients.size();
     
     string Title = "\t  Balances List Screen";

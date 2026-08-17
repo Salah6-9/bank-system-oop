@@ -24,9 +24,9 @@ private:
     }
 
 public:
- static void ShowUsersList(string UsersFileName)
+ static void ShowUsersList()
     {
-        vector<clsUser> vUsers = clsUser::GetUsersList(UsersFileName);
+        vector<clsUser> vUsers = clsUser::GetUsersList();
 
         string SubTitle = "\t    (" + to_string(vUsers.size()) + ") User(s).";
         string Title = "User List Screen";

@@ -19,14 +19,14 @@ private:
     }
     
 public:
-    static void ShowClientsList(string ClientFileName)
+    static void ShowClientsList()
     {
        
         if (!CheckAccessRights(clsUser::enPermissions::eClientListe))
         {
              return;// this will exit the function and it will not continue
         }
-        vector<clsBankClient> vClients = clsBankClient::GetClientsList(ClientFileName);
+        vector<clsBankClient> vClients = clsBankClient::GetClientsList();
 
         string SubTitle = "\t    (" + to_string(vClients.size()) + ") Client(s).";
         string Title = "Client List Screen";
@@ -64,7 +64,7 @@ public:
              << endl;
         cout << clsUtil::YELLOW << "\n_______________________________________________________";
         cout << "_________________________________________\n";
-        double TotalBalances = clsBankClient::GetTotalBalances(ClientFileName);
+        double TotalBalances = clsBankClient::GetTotalBalances();
         cout << "\t\t\t\t Total Balances =" << TotalBalances << endl;
         cout << "\t\t\t\t  (" << clsUtil::NumberToText(TotalBalances) << ") " << endl;
     }

@@ -13,12 +13,12 @@ class clsUpdateUserScreen : protected clsUserScreen
 {
 
 public:
-    static void ShowUpdateUserScreen(string UserFileName)
+    static void ShowUpdateUserScreen()
     {
         _DrawScreenHeader("Update User Screen");
-        string UserName =_ReadExistingUserName(UserFileName);
+        string UserName =_ReadExistingUserName();
 
-        clsUser User = clsUser::Find(UserName, UserFileName);
+        clsUser User = clsUser::Find(UserName);
         
         _PrintUser(User);
         cout << "Update User Info\n";
@@ -28,7 +28,7 @@ public:
         {
             _ReadUserInfo(User);
             _SetUserPermissions(User);
-            SaveResult = User.Save(UserFileName);
+            SaveResult = User.Save();
 
 
         }else{

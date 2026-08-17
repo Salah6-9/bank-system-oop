@@ -4,6 +4,7 @@
 #include "clsClientScreen.h"
 #include <iomanip>
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
+#include "Global.h"
 
 class clsAddNewClientScreen : protected clsClientScreen
 {
@@ -39,9 +40,9 @@ private:
     }
 
 public:
-    static clsBankClient AddNewClient(string ClientFileName)
+    static clsBankClient AddNewClient()
     {
-        string AccNbr = _ReadNewAccountNumber(ClientFileName);
+        string AccNbr = _ReadNewAccountNumber();
         cout << "Add Client \n";
         cout << "========================\n";
 
@@ -51,7 +52,7 @@ public:
         clsBankClient::enSaveResults SaveResult;
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            SaveResult = NewClient.Save(ClientFileName);
+            SaveResult = NewClient.Save();
         }
         else
         {
@@ -62,7 +63,7 @@ public:
         return NewClient;
     }
 
-    static void ShowAddNewClientScreen(string ClientFileName)
+    static void ShowAddNewClientScreen()
     {
         if (!CheckAccessRights(clsUser::enPermissions::eAddNewClient))
         {
@@ -70,6 +71,6 @@ public:
         }
 
         _DrawScreenHeader("Add New Client Screen");
-        AddNewClient(ClientFileName);
+        AddNewClient();
     }
 };

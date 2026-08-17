@@ -12,7 +12,7 @@ class clsLoginScreen : protected clsScreen
 {
 private:
    
-    static bool _Login(string ClientFileName, string UserFileName, string LogFileName)
+    static bool _Login()
     {
         bool LoginFailed = false;
         string UserName, PassWord;
@@ -35,20 +35,20 @@ private:
             UserName = clsInputValidate::ReadString("UserName : ");
             PassWord = clsInputValidate::ReadString("Password : ");
 
-            CurrentUser = clsUser::Find(UserName, PassWord, UserFileName);
+            CurrentUser = clsUser::Find(UserName, PassWord);
             LoginFailed = CurrentUser.IsEmpty();
 
         } while (LoginFailed);
 
-       CurrentUser.RegisterLogin(LogFileName);
-        clsMainScreen::ShowMainMenue(ClientFileName, UserFileName);
+       CurrentUser.RegisterLogin();
+        clsMainScreen::ShowMainMenue();
         return true;
     }
 
 public:
-    static bool ShowLoginScreen(string ClientFileName, string UserFileName, string LogFileName = "LoginRegister.txt")
+    static bool ShowLoginScreen()
     {
         _DrawScreenHeader("Login Screen");
-        return _Login(ClientFileName, UserFileName, LogFileName);
+        return _Login();
     }
 };

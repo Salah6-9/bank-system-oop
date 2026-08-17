@@ -13,13 +13,13 @@ class clsFindUserScreen : protected clsUserScreen
 {
 
 public:
-    static void ShowFindUserScreen(string UserFileName)
+    static void ShowFindUserScreen()
     {
         _DrawScreenHeader("Find User Screen");
 
-        string UserName = _ReadExistingUserName(UserFileName);
+        string UserName = _ReadExistingUserName();
 
-        clsUser User = clsUser::Find(UserName, UserFileName);
+        clsUser User = clsUser::Find(UserName);
 
         cout << "\nUser Found :-)\n";
         _PrintUser(User);

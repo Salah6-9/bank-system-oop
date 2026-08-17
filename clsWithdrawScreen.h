@@ -8,18 +8,18 @@ class clsWithdrawScreen : protected clsClientScreen
 {
 private:
 public:
-    static void ShowWithdrawScreen(string ClientFileName)
+    static void ShowWithdrawScreen()
     {
         system("clear");
         _DrawScreenHeader("Withdraw Screen");
-        string AccountNbr = _ReadExistingAccountNumber(ClientFileName);
-        clsBankClient Client = clsBankClient::Find(AccountNbr, ClientFileName);
+        string AccountNbr = _ReadExistingAccountNumber();
+        clsBankClient Client = clsBankClient::Find(AccountNbr);
         _PrintClient(Client);
         double Amount = 0;
         Amount = clsInputValidate::ReadPositiveDbleNumber("\nPlease Enter Withdraw amount? ");
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
-            if (Client.Withdraw(Amount, ClientFileName))
+            if (Client.Withdraw(Amount))
             {
 
                 cout << "\nAmount Withdraw Successfully.\n";

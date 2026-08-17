@@ -31,31 +31,31 @@ private:
         return static_cast<enTransactionOptions>(choice);
     }
 
-    static void _RunTheChoiceOfTransaction(enTransactionOptions choise, string ClientFileName)
+    static void _RunTheChoiceOfTransaction(enTransactionOptions choise)
     {
         system("clear");
         switch (choise)
         {
         case enTransactionOptions::Deposit:
         {
-            _ShowDepositScreen(ClientFileName);
-            _GoBackToTransactionMenu(ClientFileName);
+            _ShowDepositScreen();
+            _GoBackToTransactionMenu();
         }
         break;
 
         case enTransactionOptions::Withdraw:
         {
 
-            _ShowWithdrawScreen(ClientFileName);
-            _GoBackToTransactionMenu(ClientFileName);
+            _ShowWithdrawScreen();
+            _GoBackToTransactionMenu();
         }
         break;
 
         case enTransactionOptions::TotalBalances:
         {
 
-            _ShowTotalBalance(ClientFileName);
-            _GoBackToTransactionMenu(ClientFileName);
+            _ShowTotalBalance();
+            _GoBackToTransactionMenu();
         }
         break;
 
@@ -68,27 +68,27 @@ private:
             break;
         }
     }
-    static void _GoBackToTransactionMenu(string ClientFileName)
+    static void _GoBackToTransactionMenu()
     {
         MyLib::PauseAndClearScreen();
-        ShowTransactionsMenuScreen(ClientFileName);
+        ShowTransactionsMenuScreen();
     }
 
-    static void _ShowDepositScreen(string ClientFileName)
+    static void _ShowDepositScreen()
     {
-        clsDepositScreen::ShowDepositScreen(ClientFileName);
+        clsDepositScreen::ShowDepositScreen();
     }
-    static void _ShowWithdrawScreen(string ClientFileName)
+    static void _ShowWithdrawScreen()
     {
-        clsWithdrawScreen::ShowWithdrawScreen(ClientFileName);
+        clsWithdrawScreen::ShowWithdrawScreen();
     }
-    static void _ShowTotalBalance(string ClientFileName)
+    static void _ShowTotalBalance()
     {
-        clsTotalBalancesScreen::ShowTotalBalance(ClientFileName);
+        clsTotalBalancesScreen::ShowTotalBalance();
     }
 
 public:
-    static void ShowTransactionsMenuScreen(string ClientFileName)
+    static void ShowTransactionsMenuScreen( )
     {
         system("clear");
         if (!CheckAccessRights(clsUser::enPermissions::eTransaction))
@@ -131,7 +131,6 @@ public:
              << clsUtil::RESET;
 
         _RunTheChoiceOfTransaction(
-            _GetTransactionChoice(),
-            ClientFileName);
+            _GetTransactionChoice());
     }
 };

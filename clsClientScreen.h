@@ -21,25 +21,25 @@ protected:
         cout << "\n___________________\n";
     }
 
-    static string _ReadExistingAccountNumber(const string& ClientFileName)
+    static string _ReadExistingAccountNumber()
     {
         string AccNbr;
         do {
             AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
-            if (!clsBankClient::IsClientExist(AccNbr, ClientFileName))
+            if (!clsBankClient::IsClientExist(AccNbr ))
                 cout << "\nThere is no client with this Account Number!\n";
-        } while (!clsBankClient::IsClientExist(AccNbr, ClientFileName));
+        } while (!clsBankClient::IsClientExist(AccNbr));
         return AccNbr;
     }
 
-    static string _ReadNewAccountNumber(const string& ClientFileName)
+    static string _ReadNewAccountNumber()
     {
         string AccNbr;
         do {
             AccNbr = clsInputValidate::ReadString("\nEnter The Account Number? ");
-            if (clsBankClient::IsClientExist(AccNbr, ClientFileName))
+            if (clsBankClient::IsClientExist(AccNbr))
                 cout << "\nAccount Number Is Already Used, Choose another one: ";
-        } while (clsBankClient::IsClientExist(AccNbr, ClientFileName));
+        } while (clsBankClient::IsClientExist(AccNbr));
         return AccNbr;
     }
 

@@ -12,7 +12,7 @@ private:
 
 
 public:
-    static void ShowFindClientScreen(string ClientFileName)
+    static void ShowFindClientScreen()
     {
         if (!CheckAccessRights(clsUser::enPermissions::eFindClient))
         {
@@ -20,9 +20,9 @@ public:
         }
 
         _DrawScreenHeader("Find Client Screen");
-        string AccNbr = _ReadExistingAccountNumber(ClientFileName);
+        string AccNbr = _ReadExistingAccountNumber();
         
-        clsBankClient Client = clsBankClient::Find(AccNbr, ClientFileName);
+        clsBankClient Client = clsBankClient::Find(AccNbr);
         if (!Client.IsEmpty())
         {
             cout << "\nClient Found :-)\n";

@@ -12,17 +12,18 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
+#include "BankSystemConfig.h"
 
 class clsUser : public clsPerson
 {
 private:
+
     enum enMode
     {
         EmptyMode = 0,
         UpdateMode,
         AddMode
     };
-
     enMode _Mode;
     string _UserName;
     string _Password;
@@ -63,11 +64,11 @@ private:
         return line;
     }
 
-    static void _SaveUsersDataToFile(vector<clsUser> &vUsers, string UsersFileName)
+    static void _SaveUsersDataToFile(vector<clsUser> &vUsers)
     {
 
         fstream MyFile;
-        MyFile.open(UsersFileName, ios::out); // Overwrite Mode
+        MyFile.open(BankSystemConfig::UserFileName, ios::out); // Overwrite Mode
         if (MyFile.is_open())
         {
             string DataLine;
@@ -84,12 +85,12 @@ private:
         }
     }
 
-    static vector<clsUser> _LoadUsersDataFromFile(string UsersFileName)
+    static vector<clsUser> _LoadUsersDataFromFile()
     {
 
         vector<clsUser> vUsers;
         fstream MyFile;
-        MyFile.open(UsersFileName, ios::in);
+        MyFile.open(BankSystemConfig::UserFileName, ios::in);
         if (MyFile.is_open())
         {
             string Line;
@@ -107,9 +108,9 @@ private:
         return vUsers;
     }
 
-    void _Update(string UsersFileName)
+    void _Update()
     {
-        vector<clsUser> _vUsers = _LoadUsersDataFromFile(UsersFileName);
+        vector<clsUser> _vUsers = _LoadUsersDataFromFile();
 
         for (clsUser &u : _vUsers)
         {
@@ -119,18 +120,18 @@ private:
                 break;
             }
         }
-        _SaveUsersDataToFile(_vUsers, UsersFileName);
+        _SaveUsersDataToFile(_vUsers);
     }
 
-    void _AddNew(string UsersFileName)
+    void _AddNew()
     {
-        _AddDataLineToFile(_ConvertUserObjectToLine(*this), UsersFileName);
+        _AddDataLineToFile(_ConvertUserObjectToLine(*this),BankSystemConfig::UserFileName);
     }
 
-    static void _AddDataLineToFile(string stDataLine, string UsersFileName)
+    static void _AddDataLineToFile(string stDataLine,string FileName) //User For Any File Type
     {
         fstream MyFile;
-        MyFile.open(UsersFileName, ios::out | ios::app);
+        MyFile.open(FileName, ios::out | ios::app);
 
         if (MyFile.is_open())
         {
@@ -175,16 +176,16 @@ public:
     void SetPermission(int Permission) { _Permissions = Permission; }
 
     bool IsEmpty() const { return _Mode == EmptyMode; }
-    static bool IsUserExist(string UserName, string UsersFileName)
+    static bool IsUserExist(string UserName)
     {
-        clsUser User = Find(UserName, UsersFileName);
+        clsUser User = Find(UserName);
         return (!User.IsEmpty());
     }
 
-    static clsUser Find(string UserName, string UsersFileName)
+    static clsUser Find(string UserName)
     {
         fstream MyFile;
-        MyFile.open(UsersFileName, ios::in);
+        MyFile.open(BankSystemConfig::UserFileName, ios::in);
         if (MyFile.is_open())
         {
             string Line;
@@ -201,10 +202,10 @@ public:
         }
         return GetEmptyUserObject();
     }
-    static clsUser Find(string UserName, string Password, string UsersFileName)
+    static clsUser Find(string UserName, string Password)
     {
         fstream MyFile;
-        MyFile.open(UsersFileName, ios::in);
+        MyFile.open(BankSystemConfig::UserFileName, ios::in);
         if (MyFile.is_open())
         {
             string Line;
@@ -230,24 +231,24 @@ public:
         svCanceled = 3
     };
 
-    enSaveResults Save(string UsersFileName)
+    enSaveResults Save()
     {
         switch (_Mode)
         {
         case enMode::EmptyMode:
             return enSaveResults::svFailedEmptyObject;
         case enMode::UpdateMode:
-            _Update(UsersFileName);
+            _Update();
             return enSaveResults::svSucceeded;
         case enMode::AddMode:
-            if (IsUserExist(_UserName, UsersFileName))
+            if (IsUserExist(_UserName))
             {
 
                 return enSaveResults::svFailedUserExists;
             }
             else
             {
-                _AddNew(UsersFileName);
+                _AddNew();
                 _Mode = enMode::UpdateMode;
                 return enSaveResults::svSucceeded;
             }
@@ -257,11 +258,11 @@ public:
         }
     }
 
-    bool Delete(string UsersFileName)
+    bool Delete()
     {
 
         bool IsDelete = false;
-        vector<clsUser> _vUsers = _LoadUsersDataFromFile(UsersFileName);
+        vector<clsUser> _vUsers = _LoadUsersDataFromFile();
         for (clsUser &u : _vUsers)
         {
             if (u._UserName == GetUserName())
@@ -273,7 +274,7 @@ public:
         }
         if (IsDelete)
         {
-            _SaveUsersDataToFile(_vUsers, UsersFileName);
+            _SaveUsersDataToFile(_vUsers);
             *this = GetEmptyUserObject();
         }
         return (IsDelete);
@@ -283,9 +284,9 @@ public:
         return clsUser(enMode::AddMode, "", "", "", "", UserName, "", 0);
     }
 
-    static vector<clsUser> GetUsersList(string UsersFileName)
+    static vector<clsUser> GetUsersList()
     {
-        return _LoadUsersDataFromFile(UsersFileName);
+        return _LoadUsersDataFromFile();
     }
 
     bool CheckAccessPermission(enPermissions PermissionsToCheck)
@@ -296,9 +297,9 @@ public:
         return ((this->_Permissions & PermissionsToCheck) == PermissionsToCheck);
     }
 
-    void RegisterLogin(string LogFileName)
+    void RegisterLogin()
     {
         string DataLine = _PrepareLoginLogLine();
-        _AddDataLineToFile(DataLine, LogFileName);
+        _AddDataLineToFile(DataLine, BankSystemConfig::LoginLogFileName);
     }
 };

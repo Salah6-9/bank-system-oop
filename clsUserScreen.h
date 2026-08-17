@@ -69,27 +69,27 @@ protected:
         }
     }
 
-    static string _ReadExistingUserName(const string &UsersFileName)
+    static string _ReadExistingUserName()
     {
         string UserName;
         do
         {
             UserName = clsInputValidate::ReadString("\nEnter The User Name? ");
-            if (!clsUser::IsUserExist(UserName, UsersFileName))
+            if (!clsUser::IsUserExist(UserName))
                 cout << "\nThere is no User with this User Name!\n";
-        } while (!clsUser::IsUserExist(UserName, UsersFileName));
+        } while (!clsUser::IsUserExist(UserName));
         return UserName;
     }
 
-    static string _ReadNewUserName(const string &UsersFileName)
+    static string _ReadNewUserName()
     {
         string UserName;
         do
         {
             UserName = clsInputValidate::ReadString("\nEnter The User Name? ");
-            if (clsUser::IsUserExist(UserName, UsersFileName))
+            if (clsUser::IsUserExist(UserName))
                 cout << "\nUser Name Is Already Used, Choose another one: ";
-        } while (clsUser::IsUserExist(UserName, UsersFileName));
+        } while (clsUser::IsUserExist(UserName));
         return UserName;
     }
 
