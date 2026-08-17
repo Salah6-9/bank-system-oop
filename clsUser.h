@@ -3,6 +3,8 @@
 #include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+#include "../../../MyLibrary/modules/MyFile.h"
+
 #include "clsPerson.h"
 #include "../../../MyLibrary/MyLib.h"
 
@@ -124,19 +126,7 @@ private:
 
     void _AddNew()
     {
-        _AddDataLineToFile(_ConvertUserObjectToLine(*this), BankSystemConfig::UserFileName);
-    }
-
-    static void _AddDataLineToFile(string stDataLine, string FileName) // User For Any File Type
-    {
-        fstream MyFile;
-        MyFile.open(FileName, ios::out | ios::app);
-
-        if (MyFile.is_open())
-        {
-            MyFile << stDataLine << endl;
-            MyFile.close();
-        }
+        MyFile::AddDataLineToFile(_ConvertUserObjectToLine(*this), BankSystemConfig::UserFileName);
     }
 
 public:
@@ -342,7 +332,8 @@ public:
     void RegisterLogin()
     {
         string DataLine = _PrepareLoginLogLine();
-        _AddDataLineToFile(DataLine, BankSystemConfig::LoginLogFileName);
+        MyFile::AddDataLineToFile(DataLine, BankSystemConfig::LoginLogFileName);
     }
+
 
 };

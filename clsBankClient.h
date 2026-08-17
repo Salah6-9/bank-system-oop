@@ -4,6 +4,8 @@
 #include "../../../MyLibrary/modules/MyString/MyStringOOP/clsString.h"
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+#include "../../../MyLibrary/modules/MyFile.h"#include
+
 #include "clsPerson.h"
 #include "../../../MyLibrary/MyLib.h"
 
@@ -14,6 +16,7 @@
 #include <iomanip>
 #include <limits>
 #include "BankSystemConfig.h"
+#include "Global.h"
 class clsBankClient : public clsPerson
 {
 private:
@@ -522,8 +525,29 @@ public:
 
         Withdraw(Amount);
         ClientTo.Deposit(Amount);
+        RegisterTransfer(ClientTo,Amount);
 
         return true;
     }
 
+
+    string _PrepareTransferLogLine(const clsBankClient &ClientTo, double Amount,const string& delm = "#//#") const
+    {
+        string line = "";
+        line += clsDate::GetSystemDateTimeString() + delm;
+        line += GetAccountNumber() + delm;
+        line += ClientTo.GetAccountNumber() + delm;
+        line += to_string(Amount) + delm;
+        line += to_string(GetAccountBalance()) + delm;
+        line += to_string(ClientTo.GetAccountBalance()) + delm;
+        line += CurrentUser.GetUserName();
+
+        return line;
+    }
+    void RegisterTransfer(const clsBankClient &ClientTo, double Amount,const string& delm = "#//#")
+    {
+        string DataLine = _PrepareTransferLogLine(ClientTo, Amount, delm);
+        MyFile::AddDataLineToFile(DataLine, BankSystemConfig::TransferLogFileName);
+
+    }
 };
