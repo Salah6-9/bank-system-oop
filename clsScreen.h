@@ -10,7 +10,7 @@ class clsScreen
 {
 
 protected:
-     static void _DrawScreenHeader(string Title, string SubTitle = "")
+     static void _DrawScreenHeader(string Title, string SubTitle = "", string SubTitle2 = "")
      {
           cout << setw(37) << left << "" << clsUtil::YELLOW << "___________________________________________"
                << clsUtil::RESET;
@@ -20,6 +20,11 @@ protected:
           {
                cout << "\n"
                     << setw(37) << internal << "" << "\t\t" << clsUtil::RED << SubTitle << clsUtil::RESET;
+          }
+          if (SubTitle2 != "")
+          {
+               cout << "\n"
+                    << setw(37) << internal << "" << "\t\t" << clsUtil::GREEN << SubTitle2 << clsUtil::RESET;
           }
           cout << "\n"
                << setw(37) << left << "" << clsUtil::YELLOW << "___________________________________________\n"

@@ -6,6 +6,7 @@
 #include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
 #include "Global.h"
+#include "clsShowCurrenciesListScreen.h"
 class clsShowCurrencyMainScreen : protected clsScreen
 {
 private:
@@ -72,7 +73,7 @@ private:
    static void _ShowListCurrenciesScreen()
    {
         system("clear");
-        cout << "List Currencies Screen" << endl;
+        clsShowCurrenciesListScreen::ShowCurrenciesList();
    }
    static void _ShowFindCurrencyScreen()
    {

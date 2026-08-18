@@ -192,7 +192,7 @@ public:
         return !(currency.IsEmpty());
     }
 
-    static vector<clsCurrency> GetAllCurrenciesList()
+    static vector<clsCurrency> GetCurrenciesList()
     {
         return _LoadCurrencyDataFromFile();
     }
