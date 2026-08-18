@@ -1,10 +1,5 @@
-Adli#//#Haddad#//#Adli@Gmail.com#//#8983883#//#User1#//#1234#//#-1
-Jamil#//#Adli#//#Jamil@gmail.com#//#23123123#//#User2#//#1234#//#-1
-Lina#//#Loay#//#Lina@gmail.com#//#1234#//#User3#//#125#//#-1
-Mazem#//#Kareem#//#Mazin@gmail.com#//#898234#//#User4#//#1234#//#-1
-Mohammed#//#Abu-Hadhoud#//#Msa@Gmail.com#//#838838#//#User5#//#5555#//#-1
-Djamal#//#Ali#//#Ali@Email.com#//#0654879546#//#User6#//#26548#//#-1
-Sool#//#Eddy#//#Sool@Unnv@co#//#0658974523#//#User7#//#56351#//#7
-test#//#test#//#test#//#test#//#dd#//#test#//#0
-a#//#a#//#Doll@Daa.co#//#0654945456#//#Admin#//#123#//#-1
-s#//#s#//#ss#//#s#//#s#//#s#//#-1
+Djilali#//#Salah#//#djilali@gmail.com#//#0550000000#//#Admin#//#EFGH#//#-1
+Ahmed#//#Ali#//#0645879542#//#ahmed@gmail.com#//#User1#//#EFGH#//#-1
+Mohamed#//#Salah#//#mohamed@gmail.com#//#0552222222#//#User2#//#EFGH#//#64
+Karim#//#Benali#//#karim@gmail.com#//#0553333333#//#User3#//#EFGH#//#32
+Lina#//#Loay#//#lina@gmail.com#//#0554444444#//#User4#//#EFGH#//#16

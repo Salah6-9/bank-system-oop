@@ -18,7 +18,8 @@ private:
 
         cout << clsUtil::RED << "| " << clsUtil::RESET << setw(20) << left << LoginLog.DateTime;
         cout << clsUtil::RED << "| " << clsUtil::RESET << setw(15) << left << LoginLog.Username;
-        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(12) << left << LoginLog.PermissionLevel;
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(15) << left << LoginLog.PassWord;
+        cout << clsUtil::RED << "| " << clsUtil::RESET << setw(20) << left << LoginLog.PermissionLevel;
     }
 
 public:
@@ -40,6 +41,7 @@ public:
 
         cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(20) << "Date/Time";
         cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(15) << "User Name";
+        cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(15) << "PassWord";
         cout << clsUtil::RED << "| " << clsUtil::RESET << left << setw(20) << "Permission Level";
 
 

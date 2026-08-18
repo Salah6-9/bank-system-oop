@@ -35,11 +35,12 @@ private:
         string line = "";
         line += clsDate::GetSystemDateTimeString() + delm;
         line += GetUserName() + delm;
+        line += clsUtil::EncryptText(GetPassword()) + delm;
         line += to_string(GetPermission());
 
         return line;
     }
-    static clsUser _ConvertUserLinetoRecord(const string &line, const string &delm = "#//#")
+    static clsUser _ConvertLinetoUserObj(const string &line, const string &delm = "#//#")
     {
         vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
         if (splitedValue.size() < 7)
@@ -47,8 +48,8 @@ private:
             return GetEmptyUserObject();
         }
         return clsUser(enMode::UpdateMode, splitedValue[0], splitedValue[1],
-                       splitedValue[2], splitedValue[3],
-                       splitedValue[4], splitedValue[5], stoi(splitedValue[6]));
+                    splitedValue[2], splitedValue[3],
+                    splitedValue[4], clsUtil::DecryptText(splitedValue[5]), stoi(splitedValue[6]));
     }
     static string _ConvertUserObjectToLine(clsUser user, string delm = "#//#")
     {
@@ -59,7 +60,7 @@ private:
         line += user.GetEmail() + delm;
         line += user.GetPhone() + delm;
         line += user._UserName + delm;
-        line += user._Password + delm;
+        line += clsUtil::EncryptText(user._Password) + delm;
         line += to_string(user._Permissions);
 
         return line;
@@ -99,7 +100,7 @@ private:
             {
                 if (MyString::TrimSpaces(Line).empty())
                     continue;
-                clsUser u = _ConvertUserLinetoRecord(Line, "#//#");
+                clsUser u = _ConvertLinetoUserObj(Line, "#//#");
                 if (!(u._Mode == enMode::EmptyMode))
                     vUsers.push_back(u);
             }
@@ -152,7 +153,7 @@ public:
         : clsPerson(FirstName, LastName, Email, Phone)
     {
         _UserName = UserName;
-        _Password = Password;
+        _Password = (Password);//koko
         _Permissions = Permission;
         _Mode = Mode;
     }
@@ -181,7 +182,7 @@ public:
             string Line;
             while (getline(MyFile, Line))
             {
-                clsUser User = _ConvertUserLinetoRecord(Line);
+                clsUser User = _ConvertLinetoUserObj(Line);
                 if (User._UserName == UserName)
                 {
                     MyFile.close();
@@ -201,7 +202,7 @@ public:
             string Line;
             while (getline(MyFile, Line))
             {
-                clsUser User = _ConvertUserLinetoRecord(Line);
+                clsUser User = _ConvertLinetoUserObj(Line);
                 if (User._UserName == UserName && User._Password == Password)
                 {
                     MyFile.close();
@@ -290,19 +291,22 @@ public:
     {
         string DateTime;
         string Username;
+        string PassWord;
         string PermissionLevel;
     };
     static stLoginRegisterRecord _ConvertLogLinetoRecord(const string &line, const string &delm = "#//#")
     {
         vector<string> splitedValue = MyString::SplitEachWordInString(line, delm);
-        if (splitedValue.size() < 3)
+        stLoginRegisterRecord LoginRegister;
+        if (splitedValue.size() < 4)
         {
             cout << "The Line is Wrong";
+            return LoginRegister;
         }
-        stLoginRegisterRecord LoginRegister;
         LoginRegister.DateTime = splitedValue[0];
         LoginRegister.Username = splitedValue[1];
-        LoginRegister.PermissionLevel = splitedValue[2];
+        LoginRegister.PassWord = clsUtil::DecryptText(splitedValue[2]);
+        LoginRegister.PermissionLevel = splitedValue[3];
         return LoginRegister;
     }
 
@@ -321,7 +325,8 @@ public:
                 if (MyString::TrimSpaces(Line).empty())
                     continue;
                 LoginRegister = _ConvertLogLinetoRecord(Line);
-                vLoginRegisterRecord.push_back(LoginRegister);
+                if (!LoginRegister.Username.empty())
+                    vLoginRegisterRecord.push_back(LoginRegister);
             }
             MyFile.close();
         }
