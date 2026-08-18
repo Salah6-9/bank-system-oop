@@ -71,6 +71,10 @@ protected:
             {
                 User.SetPermission(User.GetPermission() | clsUser::enPermissions::eLoginRegister);
             }
+            if(_ReadChoice("\nCurrency Exchanges ? y/n?"))
+            {
+                User.SetPermission(User.GetPermission() | clsUser::enPermissions::eCurrency);
+            }
         }
     }
 

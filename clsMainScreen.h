@@ -13,7 +13,7 @@
 #include "clsManageUsersScreen.h"
 #include "clsShowLoginRegisterScreen.h"
 #include "Global.h"
-
+#include "clsShowCurrencyMainScreen.h"
 
 class clsMainScreen : protected clsScreen
 {
@@ -28,12 +28,13 @@ private:
         TransactionOptions,
         ManageUsers,
         LoginRegister,
+        CurrencyExchanges,
         Logout
     };
     static short _GetMenuChoice()
     {
         // static_cast<enMenuOptions>
-        short choice = clsInputValidate::Read_num_in_range(1, 9, "Enter your choice (1-9): ");
+        short choice = clsInputValidate::Read_num_in_range(1, 10, "Enter your choice (1-10): ");
         return (choice);
     }
     static void _GoToMainMenue()
@@ -100,7 +101,15 @@ private:
             _LoginRegisterScreen();
             _GoToMainMenue();
             break;
-        }   
+        }  
+        
+        case enMenuOptions::CurrencyExchanges:
+        {
+            _CurrencyExchangesScreen();
+            _GoToMainMenue();
+            break;
+        }
+        
         case enMenuOptions::Logout:
             _Logout();
             break;
@@ -152,6 +161,11 @@ private:
         system("clear");
         clsShowLoginRegisterScreen::ShowLoginRegisterScreen();
     }
+    static void _CurrencyExchangesScreen()
+    {
+        system("clear");
+        clsShowCurrencyMainScreen::ShowCurrencyMenuScreen();
+    }
     static void _Logout()
     {
         system("clear");
@@ -179,7 +193,8 @@ public:
         cout << setw(37) << left << "" << clsUtil::MAGENTA << "\t[6] " << clsUtil::RESET << "Transactions.\n";
         cout << setw(37) << left << "" << clsUtil::MAGENTA << "\t[7] " << clsUtil::RESET << "Manage Users.\n";
         cout << setw(37) << left << "" << clsUtil::GREEN << "\t[8] " << clsUtil::RESET << "Login Register.\n";
-        cout << setw(37) << left << "" << clsUtil::RED << "\t[9] " << clsUtil::RESET << "Logout.\n";
+        cout << setw(37) << left << "" << clsUtil::GREEN << "\t[9] " << clsUtil::RESET << "Currency Exchanges.\n";
+        cout << setw(37) << left << "" << clsUtil::RED << "\t[10] " << clsUtil::RESET << "Logout.\n";
         cout << setw(37) << left << "" << clsUtil::YELLOW << "===========================================\n"
              << clsUtil::RESET;
 

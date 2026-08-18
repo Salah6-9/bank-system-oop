@@ -146,6 +146,7 @@ public:
         eTransaction = 1 << 5,   // 32  (00010000)
         eManageUsers = 1 << 6,   // 64  (00010000)
         eLoginRegister = 1 << 7, //// 128 (00010000)
+        eCurrency = 1 << 8,     //// 256 (00010000)
     };
 
     clsUser(enMode Mode, string FirstName, string LastName, string Email,
