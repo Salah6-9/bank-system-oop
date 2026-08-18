@@ -27,7 +27,7 @@ public:
         string Title = "Currencies List Screen";
         clsDate lastUpdate(10,8,2026);
         string SubTitle = "( " + to_string(vCurrencies.size()) + " ) Currencies ";
-        string SubTitle2 = "Last Update : " + clsDate::DateToString(lastUpdate);
+         string SubTitle2 = "Last Update : " + clsDate::DateToString(lastUpdate);
         _DrawScreenHeader(Title,SubTitle,SubTitle2);
         cout << clsUtil::YELLOW << "\n__________________________________________________________________________________________________\n"
              << clsUtil::RESET << endl;

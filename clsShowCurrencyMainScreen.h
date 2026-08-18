@@ -7,6 +7,7 @@
 #include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
 #include "Global.h"
 #include "clsShowCurrenciesListScreen.h"
+#include "clsShowFindCurrencyScreen.h"
 class clsShowCurrencyMainScreen : protected clsScreen
 {
 private:
@@ -78,7 +79,7 @@ private:
    static void _ShowFindCurrencyScreen()
    {
      system("clear");
-        cout << "Find Currency Screen" << endl;
+        clsShowFindCurrencyScreen::ShowFindCurrencyScreen();
    }
    static void _ShowUpdateCurrencyScreen()
    {
