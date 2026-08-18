@@ -1,0 +1,53 @@
+#pragma once
+
+#include <iostream>
+#include "clsScreen.h"
+#include <iomanip>
+#include <cctype>
+#include "../../../MyLibrary/modules/MyInputValidation/clsInputValidate.h"
+#include "clsCurrency.h"
+#include "../../../MyLibrary/modules/MyUtility/clsUtil.h"
+
+class clsShowUpdateCurrencyRateScreen : protected clsScreen
+
+{
+
+private:
+    static void _PrintCurrency(const clsCurrency &Currency)
+    {
+        cout << clsUtil::GREEN << "\nCurrency Card:\n";
+        cout << clsUtil::YELLOW << "_____________________________";
+        cout << clsUtil::GREEN << "\nCountry     : " << clsUtil::RESET << Currency.GetCountry();
+        cout << clsUtil::GREEN << "\nCode        : " << clsUtil::RESET << Currency.GetCurrencyCode();
+        cout << clsUtil::GREEN << "\nRate        : " << clsUtil::RESET << Currency.GetRate();
+        cout << clsUtil::GREEN << "\n_____________________________";
+    }
+
+public:
+    static void ShowUpdateCurrencyRateScreen()
+    {
+        _DrawScreenHeader("Update Currency Rate Screen");
+        string Code = clsInputValidate::ReadString("Enter Currency Code: ");
+        clsCurrency Currency = clsCurrency::FindByCode(Code);
+        if (Currency.IsEmpty())
+        {
+            cout << "\nCurrency Not Found!\n";
+            return; 
+        }
+        _PrintCurrency(Currency);
+        cout << "Update Currency Rate\n";
+        cout << "========================\n";
+
+        double NewRate = clsInputValidate::ReadPositiveDbleNumber("Enter New Rate: ");
+        if (clsInputValidate::GetUserConfirmation() == 'Y')
+        {
+            Currency.UpdateRate(NewRate);
+            clsDate Last = clsDate();
+            LastUpdate = Last;
+        }
+        else
+        {
+            cout << "The Update Is Canceld";
+        }
+    }
+};
