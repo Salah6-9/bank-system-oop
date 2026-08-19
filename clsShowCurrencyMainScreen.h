@@ -9,6 +9,7 @@
 #include "clsShowCurrenciesListScreen.h"
 #include "clsShowFindCurrencyScreen.h"
 #include "clsShowUpdateCurrencyRateScreen.h"
+#include "clsShowCurrencyCalculatorScreen.h"
 class clsShowCurrencyMainScreen : protected clsScreen
 {
 private:
@@ -90,7 +91,7 @@ private:
    static void _ShowCurrencyCalculatorScreen()
    {
      system("clear");
-        cout << "Currency Calculator Screen" << endl;
+     clsShowCurrencyCalculatorScreen::ShowCurrencyCalculatorScreen();
     
    }
 

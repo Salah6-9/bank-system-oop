@@ -123,6 +123,10 @@ public:
         _CurrencyName = CurrencyName;
         _Rate = ExchangeRate;
     }
+    clsCurrency()
+    {
+        *this = _GetEmptyClientObject();
+    }
     bool IsEmpty()
     {
         return _Mode == EmptyMode;
@@ -195,5 +199,19 @@ public:
     static vector<clsCurrency> GetCurrenciesList()
     {
         return _LoadCurrencyDataFromFile();
+    }
+ 
+
+    float ConvertToUSD(float Amount) const
+    {
+        return (float)(Amount / _Rate);
+    }
+
+    float ConvertToOtherCurrency(float Amount ,const clsCurrency &Currency2) const
+    {
+        float AmountInUSD = ConvertToUSD(Amount);
+        if (Currency2.GetCurrencyCode() == "USD")
+            return AmountInUSD;
+        return (float)(AmountInUSD * Currency2.GetRate());
     }
 };
