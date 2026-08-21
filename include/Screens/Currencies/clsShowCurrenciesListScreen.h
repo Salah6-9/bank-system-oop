@@ -5,8 +5,8 @@
 #include "../../CORE/clsCurrency.h"
 #include <vector>
 #include "../../CORE/Global.h"
-#include "../../Utilities/MyLibrary/modules/MyDate/MyDateOOP/clsDate.h"
-class clsShowCurrenciesListScreen : protected clsScreen{private:
+class clsShowCurrenciesListScreen : protected clsScreen{
+    private:
     static void _PrintCurrencyRecordLine(const clsCurrency &Currency)
     {
         cout << clsUtil::RED << "| " << clsUtil::RESET << setw(28) << left << Currency.GetCountry();
@@ -21,13 +21,13 @@ public:
 
         vector<clsCurrency> vCurrencies = clsCurrency::GetCurrenciesList();
         string Title = "Currencies List Screen";
-        clsDate lastUpdate = LastUpdate;
+        string stlastUpdate = LastUpdateInString;
         string SubTitle = "( " + to_string(vCurrencies.size()) + " ) Currencies ";
         string SubTitle2 = "Last Update : ";
-        if (LastUpdate.getYear() == 0 && LastUpdate.getMonth() == 0 && LastUpdate.getDay() == 0)
+        if (stlastUpdate =="")
             SubTitle2 += "Never Updated";
         else
-            SubTitle2 += clsDate::DateToString(LastUpdate);
+            SubTitle2 += stlastUpdate;
 
         _DrawScreenHeader(Title, SubTitle, SubTitle2);
         cout << clsUtil::YELLOW << "\n__________________________________________________________________________________________________\n"

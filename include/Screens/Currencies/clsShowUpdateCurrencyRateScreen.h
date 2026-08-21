@@ -4,10 +4,12 @@
 #include "../../CORE/clsScreen.h"
 #include <iomanip>
 #include <cctype>
+#include <fstream>
 #include "../../Utilities/MyLibrary/modules/MyInputValidation/clsInputValidate.h"
 #include "../../CORE/clsCurrency.h"
 #include "../../Utilities/MyLibrary/modules/MyUtility/clsUtil.h"
-class clsShowUpdateCurrencyRateScreen : protected clsScreen{
+class clsShowUpdateCurrencyRateScreen : protected clsScreen
+{
 
 private:
     static void _PrintCurrency(const clsCurrency &Currency)
@@ -29,18 +31,23 @@ public:
         if (Currency.IsEmpty())
         {
             cout << "\nCurrency Not Found!\n";
-            return; 
+            return;
         }
         _PrintCurrency(Currency);
-        cout << "Update Currency Rate\n";
+        cout << "\nUpdate Currency Rate\n";
         cout << "========================\n";
 
         double NewRate = clsInputValidate::ReadPositiveDbleNumber("Enter New Rate: ");
         if (clsInputValidate::GetUserConfirmation() == 'Y')
         {
             Currency.UpdateRate(NewRate);
-            clsDate Last = clsDate();
-            LastUpdate = Last;
+            LastUpdateInString = clsDate::GetSystemDateTimeString();
+            std::ofstream MyFile(BankSystemConfig::LastUpdateCurrencyFileName, std::ios::out);
+            if (MyFile.is_open())
+            {
+                MyFile << LastUpdateInString;
+                MyFile.close();
+            }
         }
         else
         {

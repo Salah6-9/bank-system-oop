@@ -5,7 +5,9 @@
 #include <cstdlib>
 #include <limits>
 #include "../MyDate/MyDateOOP/clsDate.h"
-using namespace std;class clsInputValidate{
+using namespace std;
+class clsInputValidate
+{
 public:
     template <typename T>
     static bool IsNumberBetween(T num, T frome, T to)
@@ -130,7 +132,8 @@ public:
         return Read_num_in_range<int>(0, 1, message) != 0;
     }
 
-    static char GetUserConfirmation(string msg = "...")
+    static char GetUserConfirmation(
+        string msg = "\nAre you sure you want to perform this operation? [Y/N]: ")
     {
         char userChoice;
         do

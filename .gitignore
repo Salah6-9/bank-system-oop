@@ -3,14 +3,12 @@
 *.exe
 *.o
 *.a
-clsBankClient
-clsPerson
-main
-requirement.md
-0
+*.so
+*.d
+*.dll
+BankSystem.out
 
-# VS Code settings & Temp files
-.vscode/
+# Temp files
 tempCodeRunnerFile*
 
 # System files
