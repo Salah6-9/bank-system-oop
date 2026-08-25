@@ -137,7 +137,7 @@ public:
     }
     static string InvertAllChars(string s)
     {
-        for (int i = 0; i < s.size(); i++)
+        for (string::size_type i = 0; i < s.size(); i++)
         {
             s[i] = InvertChar(s[i]);
         }
@@ -195,7 +195,7 @@ public:
     static int CountCharacterInString(string s, char c)
     {
         int count = 0;
-        for (int i = 0; i < s.length(); i++)
+        for (string::size_type i = 0; i < s.length(); i++)
         {
             if (s[i] == c)
             {
@@ -212,7 +212,7 @@ public:
     static int CountCharacterInStringMatchCase(string s, char c, bool matchCase)
     {
         int count = 0;
-        for (int i = 0; i < s.length(); i++)
+        for (string::size_type i = 0; i < s.length(); i++)
         {
             if (matchCase)
             {
@@ -246,7 +246,7 @@ public:
     static int CountVowels(string s)
     {
         int count = 0;
-        for (int i = 0; i < s.length(); i++)
+        for (string::size_type i = 0; i < s.length(); i++)
         {
             if (is_Vowels(s[i]))
             {
@@ -262,7 +262,7 @@ public:
     }
     static void PrintALlVowelsInString(string s)
     {
-        for (int i = 0; i < s.length(); i++)
+        for (string::size_type i = 0; i < s.length(); i++)
         {
             if (is_Vowels(s[i]))
             {
@@ -282,7 +282,7 @@ public:
         {
             if (s[i] != ' ' && isFirstLetter)
             {
-                PosFirstLatterInWord.push_back(i);
+                PosFirstLatterInWord.push_back(static_cast<int>(i));
             }
             isFirstLetter = (s[i] == ' ' ? true : false);
         }
@@ -297,10 +297,10 @@ public:
         vector<int> vPosOfFirstLatterInWord;
         PosOfFirstLetterInWord(s, vPosOfFirstLatterInWord);
         string word = "";
-        for (int i = 0; i < vPosOfFirstLatterInWord.size(); i++)
+        for (vector<int>::size_type i = 0; i < vPosOfFirstLatterInWord.size(); i++)
         {
             int l = vPosOfFirstLatterInWord[i];
-            while (l < s.size() && s[l] != ' ')
+            while (l < static_cast<int>(s.size()) && s[l] != ' ')
             {
                 word += s[l];
                 l++;
@@ -318,7 +318,7 @@ public:
     {
         string delim = " ";
         cout << "\nYour string wrords are: \n\n";
-        short pos = 0;
+        string::size_type pos = 0;
         string sWord;
         while ((pos = S1.find(delim)) != std::string::npos)
         {
@@ -362,7 +362,7 @@ public:
     {
         vector<string> SplitString;
         string delim = del;
-        short pos = 0;
+        string::size_type pos = 0;
         string sWord;
         while ((pos = S1.find(delim)) != std::string::npos)
         {
@@ -478,7 +478,7 @@ public:
         
         if (vStr.empty()) return "";
         string RevString = "";
-        for (int i = vStr.size() - 1; i >= 0; i--)
+        for (vector<string>::size_type i = vStr.size(); i-- > 0;)
         {
             RevString += vStr[i] + delm;
         }
@@ -495,7 +495,7 @@ public:
     {
         vector<string> vStr = SplitEachWordInString(str," ");
 
-        for (int i = 0; i < vStr.size(); i++)
+        for (vector<string>::size_type i = 0; i < vStr.size(); i++)
         {
             if (MatchCase)
             {

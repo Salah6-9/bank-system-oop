@@ -47,7 +47,7 @@ void PrintFirstLetterOfEachWord(string S1)
 {
 bool isFirstLetter = true;
 cout << "\nFirst letters of this string: \n";
-        for (short i = 0; i < S1.length(); i++)
+	        for (string::size_type i = 0; i < S1.length(); i++)
 {
             if (S1[i] != ' ' && isFirstLetter)
 {
@@ -60,7 +60,7 @@ isFirstLetter = (S1[i] == ' ' ? true : false);
 string UpperFirstLetterOfEachWord(string str)
 {
 bool isFirstLetter = true;
-        for (short i = 0; i < str.length(); i++)
+	        for (string::size_type i = 0; i < str.length(); i++)
 {
             if (str[i] != ' ' && isFirstLetter)
 {
@@ -74,7 +74,7 @@ isFirstLetter = (str[i] == ' ' ? true : false);
 string LowerFirstLetterOfEachWord(string str)
 {
 bool isFirstLetter = true;
-        for (short i = 0; i < str.length(); i++)
+	        for (string::size_type i = 0; i < str.length(); i++)
 {
             if (str[i] != ' ' && isFirstLetter)
 {
@@ -87,7 +87,7 @@ isFirstLetter = (str[i] == ' ' ? true : false);
 
 string AllLettersToUpper(string s)
 {
-        for (int i = 0; i < s.size(); i++)
+	        for (string::size_type i = 0; i < s.size(); i++)
 {
 s[i] = toupper(s[i]);
         }
@@ -96,7 +96,7 @@ s[i] = toupper(s[i]);
 
 string AllLettersToLower(string s)
 {
-        for (int i = 0; i < s.size(); i++)
+	        for (string::size_type i = 0; i < s.size(); i++)
 {
 s[i] = tolower(s[i]);
         }
@@ -110,7 +110,7 @@ char InvertChar(char c)
 
 string InvertALLChar(string s)
 {
-        for (int i = 0; i < s.size(); i++)
+	        for (string::size_type i = 0; i < s.size(); i++)
 {
 s[i] = InvertChar(s[i]);
         }
@@ -130,7 +130,7 @@ bool is_lower(char c)
 int countLowerLatter(string s)
 {
 int count = 0;
-        for (int i = 0; i < s.size(); i++)
+	        for (string::size_type i = 0; i < s.size(); i++)
 {
             if (is_lower(s[i]) && s[i] != ' ')
 {
@@ -143,7 +143,7 @@ count++;
 int countUpperLatter(string s)
 {
 int count = 0;
-        for (int i = 0; i < s.size(); i++)
+	        for (string::size_type i = 0; i < s.size(); i++)
 {
             if (is_upper(s[i]) && s[i] != ' ')
 {
@@ -156,7 +156,7 @@ count++;
 int CountLatterInString(string s, char c)
 {
 int count = 0;
-        for (int i = 0; i < s.length(); i++)
+	        for (string::size_type i = 0; i < s.length(); i++)
 {
             if (s[i] == c)
 {
@@ -169,7 +169,7 @@ count++;
 int CountLatterInStringMatchCase(string s, char c, bool matchCase)
 {
 int count = 0;
-        for (int i = 0; i < s.length(); i++)
+	        for (string::size_type i = 0; i < s.length(); i++)
 {
             if (matchCase)
 {
@@ -198,7 +198,7 @@ Ch1 = tolower(Ch1);
 int CountVowles(string s)
 {
 int count = 0;
-        for (int i = 0; i < s.length(); i++)
+	        for (string::size_type i = 0; i < s.length(); i++)
 {
             if (is_Vowles(s[i]))
 {
@@ -210,7 +210,7 @@ count++;
 
 void PrintALlVowlesInString(string s)
 {
-        for (int i = 0; i < s.length(); i++)
+	        for (string::size_type i = 0; i < s.length(); i++)
 {
             if (is_Vowles(s[i]))
 {
@@ -222,11 +222,11 @@ cout << s[i] << " ";
 void PosOfFirstLatterInWord(string s, vector<int> &PosOfFirstLatterInWord)
 {
 bool isFirstLetter = true;
-        for (short i = 0; i < s.length(); i++)
+	        for (string::size_type i = 0; i < s.length(); i++)
 {
             if (s[i] != ' ' && isFirstLetter)
 {
-PosOfFirstLatterInWord.push_back(i);
+	PosOfFirstLatterInWord.push_back(static_cast<int>(i));
             }
 isFirstLetter = (s[i] == ' ' ? true : false);
         }
@@ -237,10 +237,10 @@ void PrintEachWordInString(string s)
 vector<int> vPosOfFirstLatterInWord;
 PosOfFirstLatterInWord(s, vPosOfFirstLatterInWord);
 string word = "";
-        for (int i = 0; i < vPosOfFirstLatterInWord.size(); i++)
+	        for (vector<int>::size_type i = 0; i < vPosOfFirstLatterInWord.size(); i++)
 {
 int l = vPosOfFirstLatterInWord[i];
-            while (l < s.size() && s[l] != ' ')
+	            while (l < static_cast<int>(s.size()) && s[l] != ' ')
 {
 word += s[l];
 l++;
@@ -254,7 +254,7 @@ void PrintEachWordInStringver2(string S1)
 {
 string delim = " ";
 cout << "\nYour string wrords are: \n\n";
-short pos = 0;
+	string::size_type pos = 0;
 string sWord;
         while ((pos = S1.find(delim)) != std::string::npos)
 {
@@ -275,7 +275,7 @@ int CountWordInString(string S1)
 {
 bool isFirstLetter = true;
 int count = 0;
-        for (short i = 0; i < S1.length(); i++)
+	        for (string::size_type i = 0; i < S1.length(); i++)
 {
             if (S1[i] != ' ' && isFirstLetter)
 {
@@ -290,7 +290,7 @@ vector<string> SplitEachWordInString(string S1, string del)
 {
 vector<string> SplitString;
 string delim = del;
-short pos = 0;
+	string::size_type pos = 0;
 string sWord;
         while ((pos = S1.find(delim)) != std::string::npos)
 {
@@ -386,7 +386,7 @@ string ReversString(string str, string delm)
 {
 vector<string> vStr = SplitEachWordInString(str);
 string RevString = "";
-        for (int i = vStr.size() - 1; i >= 0; i--)
+	        for (vector<string>::size_type i = vStr.size(); i-- > 0;)
 {
 RevString += vStr[i] + delm;
         }
@@ -398,7 +398,7 @@ string ReplaceWordString(string str, string StringToReplace, string ReplaceTo, b
 {
 vector<string> vStr = SplitEachWordInString(str);
 
-        for (int i = 0; i < vStr.size(); i++)
+	        for (vector<string>::size_type i = 0; i < vStr.size(); i++)
 {
             if (MatchCase)
 {
@@ -437,7 +437,7 @@ pos = str.find(StringToReplace);
 string RemovePunctuationsFromString(string S1, string replace)
 {
 string S2 = replace;
-        for (short i = 0; i < S1.length(); i++)
+	        for (string::size_type i = 0; i < S1.length(); i++)
 {
             if (!ispunct(S1[i]))
 {

@@ -58,7 +58,6 @@ class clsCurrency{private:
         if (MyFile.is_open())
         {
             string Line;
-            int i = 0;
             while (getline(MyFile, Line))
             {
                 if (clsString::TrimSpaces(Line).empty())
@@ -67,7 +66,6 @@ class clsCurrency{private:
                 if (!(c._Mode == enMode::EmptyMode))
                     vCurrency.push_back(c);
 
-                i++;
             }
         }
         MyFile.close();

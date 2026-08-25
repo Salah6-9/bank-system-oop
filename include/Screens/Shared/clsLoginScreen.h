@@ -32,7 +32,7 @@ private:
                 cout << "\nYour are Locked after 3 faild trails \n\n";
                 return false;
             }
-            UserName = clsInputValidate::ReadString("UserName : ");
+            UserName = clsInputValidate::ReadString("User Name : ");
             PassWord = clsInputValidate::ReadString("Password : ");
 
             CurrentUser = clsUser::Find(UserName, PassWord);
@@ -48,6 +48,7 @@ private:
 public:
     static bool ShowLoginScreen()
     {
+        system("clear");                    
         _DrawScreenHeader("Login Screen");
         return _Login();
     }

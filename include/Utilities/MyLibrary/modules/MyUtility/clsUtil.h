@@ -43,7 +43,7 @@ private:
         string remainder = ConvertTensToWords(num % 100);
         return units[num / 100] + " Hundred" + (remainder != "" ? " " + remainder : "");
     }
-    static vector<int> SplitNumberIntoGroups(int num)
+    static vector<int> SplitNumberIntoGroups(unsigned long long num)
     {
         vector<int> groups;
 
@@ -64,7 +64,9 @@ private:
                 "Thousand",
                 "Million",
                 "Billion",
-                "Trillion"};
+                "Trillion",
+                "Quadrillion",
+                "Quintillion"};
         const size_t size = Numbers.size();
         for (size_t i = 0; i < size; i++)
         {
@@ -146,6 +148,8 @@ public:
             return char(RandomNum(33, 47));
         case Digit:
             return char(RandomNum(48, 57));
+        case MixChars:
+            return GetRandomChar(static_cast<enCharType>(RandomNum(Small, Digit)));
         }
         return '!';
     }
@@ -175,10 +179,22 @@ public:
             array[i] = Generatkey();
     }
     //=====================================================
-    static string NumberToText(int num)
+    static string NumberToText(long long num)
     {
-        vector<int> GroupedNumbers = MyVector::ReversVector(SplitNumberIntoGroups(num));
-        return ConvertNumbersToWords(GroupedNumbers);
+        if (num == 0)
+        {
+            return "Zero";
+        }
+
+        const bool isNegative = num < 0;
+        const unsigned long long magnitude = isNegative
+                                                 ? static_cast<unsigned long long>(-(num + 1)) + 1
+                                                 : static_cast<unsigned long long>(num);
+
+        vector<int> GroupedNumbers = MyVector::ReversVector(SplitNumberIntoGroups(magnitude));
+        const string result = ConvertNumbersToWords(GroupedNumbers);
+
+        return isNegative ? "Negative " + result : result;
     }
     //======================================================
     static string ColorText(string text, int colorCode)
